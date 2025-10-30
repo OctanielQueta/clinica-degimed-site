@@ -1,0 +1,95 @@
+{
+  "header": {
+    "home": "Início",
+    "about": "Sobre Nós",
+    "services": "Serviços",
+    "team": "Equipa",
+    "blog": "Blog",
+    "contact": "Contactos",
+    "book_appointment": "Agendar Consulta",
+    "login": "Entrar"
+  },
+  "footer": {
+    "description": "Saúde digital ao seu alcance.",
+    "quick_links": "Links Rápidos",
+    "follow_us": "Siga-nos",
+    "copyright": "© {year} DigiHealth Clinic. Todos os direitos reservados."
+  },
+  "hero": {
+    "title": "Saúde digital ao seu alcance",
+    "subtitle": "Cuidados modernos e de confiança em Luanda. Marque a sua consulta online com facilidade e segurança.",
+    "cta": "Agende Já"
+  },
+  "services": {
+    "title": "Nossos Serviços",
+    "subtitle": "Oferecemos uma vasta gama de especialidades médicas para cuidar da sua saúde.",
+    "read_more": "Saber Mais"
+  },
+  "about": {
+    "title": "Sobre a DigiHealth Clinic",
+    "subtitle": "A Sua Saúde, a Nossa Prioridade",
+    "paragraph1": "A DigiHealth Clinic é um moderno centro médico no coração de Luanda, dedicado a fornecer cuidados de saúde de alta qualidade com foco em tecnologia e conforto para o paciente. A nossa missão é oferecer serviços médicos acessíveis, confiáveis e personalizados.",
+    "paragraph2": "Acreditamos numa abordagem humanizada, onde cada paciente é tratado com o cuidado e a atenção que merece. A nossa equipa altamente qualificada e a infraestrutura de ponta garantem uma experiência de excelência em cada visita.",
+    "cta": "Conheça a Nossa Equipa"
+  },
+  "team": {
+    "title": "A Nossa Equipa Médica",
+    "subtitle": "Profissionais experientes e dedicados ao seu bem-estar.",
+    "book_with": "Agendar com"
+  },
+  "blog": {
+    "title": "Dicas de Saúde e Bem-Estar",
+    "subtitle": "Mantenha-se informado com os nossos artigos e conselhos mais recentes.",
+    "read_more": "Ler Mais"
+  },
+  "contact": {
+    "title": "Entre em Contacto",
+    "subtitle": "Estamos aqui para ajudar. Contacte-nos ou visite a nossa clínica.",
+    "address_title": "Endereço",
+    "address_details": "Av. Comandante Valódia, 234, Luanda, Angola",
+    "phone_title": "Telefone",
+    "email_title": "Email",
+    "hours_title": "Horário de Funcionamento",
+    "hours_details": "Seg - Sex: 8:00 - 20:00 | Sáb: 9:00 - 13:00"
+  },
+  "booking": {
+    "title": "Agende a Sua Consulta",
+    "subtitle": "Escolha uma data e hora convenientes para si. É rápido e fácil.",
+    "select_date": "Selecione uma Data",
+    "available_slots": "Horários disponíveis para {date}",
+    "no_slots": "Não há horários disponíveis para esta data. Por favor, selecione outro dia.",
+    "form_title": "Confirme os Seus Dados",
+    "name_label": "Nome Completo",
+    "name_placeholder": "O seu nome completo",
+    "email_label": "Email",
+    "email_placeholder": "oseu.email@exemplo.com",
+    "phone_label": "Nº de WhatsApp/Telefone",
+    "phone_placeholder": "O seu número de contacto",
+    "service_label": "Serviço / Especialidade",
+    "service_placeholder": "Selecione um serviço",
+    "contact_method_label": "Método de Contacto Preferencial",
+    "submit_button": "Confirmar Agendamento",
+    "success_title": "Consulta Agendada!",
+    "success_message": "Uma confirmação foi enviada para si. Aguardamos a sua visita.",
+    "error_title": "Falha no Agendamento",
+    "error_message": "Ocorreu um erro. Por favor, tente novamente."
+  },
+  "login": {
+    "title": "Bem-vindo de Volta",
+    "subtitle": "Faça login para aceder ao seu portal do paciente.",
+    "email_label": "Email",
+    "password_label": "Palavra-passe",
+    "submit_button": "Entrar",
+    "no_account": "Não tem uma conta?",
+    "sign_up": "Registe-se"
+  },
+  "dashboard": {
+    "title": "Bem-vindo(a), {name}",
+    "subtitle": "Aqui pode gerir as suas consultas e o seu perfil.",
+    "upcoming_appointments": "Próximas Consultas",
+    "no_upcoming": "Não tem consultas agendadas.",
+    "past_appointments": "Consultas Anteriores",
+    "no_past": "Não tem consultas anteriores.",
+    "reschedule": "Reagendar"
+  }
+}

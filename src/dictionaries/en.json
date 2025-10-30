@@ -1,0 +1,95 @@
+{
+  "header": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "team": "Team",
+    "blog": "Blog",
+    "contact": "Contact",
+    "book_appointment": "Book Appointment",
+    "login": "Login"
+  },
+  "footer": {
+    "description": "Digital health at your fingertips.",
+    "quick_links": "Quick Links",
+    "follow_us": "Follow Us",
+    "copyright": "© {year} DigiHealth Clinic. All rights reserved."
+  },
+  "hero": {
+    "title": "Digital health at your fingertips",
+    "subtitle": "Modern and reliable care in Luanda. Schedule your appointment online with ease and confidence.",
+    "cta": "Schedule Now"
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "We offer a wide range of medical specialties to care for your health.",
+    "read_more": "Learn More"
+  },
+  "about": {
+    "title": "About DigiHealth Clinic",
+    "subtitle": "Your Health, Our Priority",
+    "paragraph1": "DigiHealth Clinic is a modern medical center located in the heart of Luanda, dedicated to providing high-quality healthcare with a focus on technology and patient comfort. Our mission is to offer accessible, reliable, and personalized medical services.",
+    "paragraph2": "We believe in a humanized approach, where each patient is treated with the care and attention they deserve. Our highly qualified team and state-of-the-art infrastructure ensure an excellent experience at every visit.",
+    "cta": "Meet Our Team"
+  },
+  "team": {
+    "title": "Our Medical Team",
+    "subtitle": "Experienced professionals dedicated to your well-being.",
+    "book_with": "Book with"
+  },
+  "blog": {
+    "title": "Health & Wellness Tips",
+    "subtitle": "Stay informed with our latest articles and advice.",
+    "read_more": "Read More"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "We are here to help. Contact us or visit our clinic.",
+    "address_title": "Address",
+    "address_details": "Av. Comandante Valódia, 234, Luanda, Angola",
+    "phone_title": "Phone",
+    "email_title": "Email",
+    "hours_title": "Opening Hours",
+    "hours_details": "Mon - Fri: 8:00 AM - 8:00 PM | Sat: 9:00 AM - 1:00 PM"
+  },
+  "booking": {
+    "title": "Book Your Appointment",
+    "subtitle": "Choose a date and time that works for you. It's fast and easy.",
+    "select_date": "Select a Date",
+    "available_slots": "Available Slots for {date}",
+    "no_slots": "No available slots for this date. Please select another day.",
+    "form_title": "Confirm Your Details",
+    "name_label": "Full Name",
+    "name_placeholder": "Your full name",
+    "email_label": "Email",
+    "email_placeholder": "your.email@example.com",
+    "phone_label": "WhatsApp/Phone Number",
+    "phone_placeholder": "Your contact number",
+    "service_label": "Service / Specialty",
+    "service_placeholder": "Select a service",
+    "contact_method_label": "Preferred Contact Method",
+    "submit_button": "Confirm Appointment",
+    "success_title": "Appointment Confirmed!",
+    "success_message": "A confirmation has been sent to you. We look forward to seeing you.",
+    "error_title": "Booking Failed",
+    "error_message": "Something went wrong. Please try again."
+  },
+  "login": {
+    "title": "Welcome Back",
+    "subtitle": "Log in to access your patient dashboard.",
+    "email_label": "Email",
+    "password_label": "Password",
+    "submit_button": "Log In",
+    "no_account": "Don't have an account?",
+    "sign_up": "Sign up"
+  },
+  "dashboard": {
+    "title": "Welcome, {name}",
+    "subtitle": "Here you can manage your appointments and profile.",
+    "upcoming_appointments": "Upcoming Appointments",
+    "no_upcoming": "You have no upcoming appointments.",
+    "past_appointments": "Past Appointments",
+    "no_past": "You have no past appointments.",
+    "reschedule": "Reschedule"
+  }
+}
