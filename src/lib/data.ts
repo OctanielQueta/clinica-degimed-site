@@ -28,9 +28,9 @@ export function getServiceInfo(id: string, dict: any) {
     const serviceKey = id as keyof typeof serviceIdToTranslationKey;
     const translationKeys = serviceIdToTranslationKey[serviceKey] || { title: 'Unknown Service', description: '', long_description: '' };
     return {
-      title: dict.services[translationKeys.title] || 'Unknown Service',
-      description: dict.services[translationKeys.description] || '',
-      long_description: dict.services[translationKeys.long_description] || ''
+      title: dict.services_data[translationKeys.title] || 'Unknown Service',
+      description: dict.services_data[translationKeys.description] || '',
+      long_description: dict.services_data[translationKeys.long_description] || ''
     };
 }
 

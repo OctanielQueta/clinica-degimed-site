@@ -33,7 +33,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { services, timeSlots, getServiceInfo } from '@/lib/data'
+import { services, getServiceInfo } from '@/lib/data'
 import { useToast } from '@/hooks/use-toast'
 import { createAppointment } from '../actions'
 import { Loader2 } from 'lucide-react'

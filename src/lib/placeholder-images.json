@@ -3,43 +3,43 @@
     {
       "id": "hero-background",
       "description": "A modern and clean clinic reception area.",
-      "imageUrl": "https://images.unsplash.com/photo-1631507623121-eaaba8d4e7dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjbGluaWMlMjByZWNlcHRpb258ZW58MHx8fHwxNzYxODA2ODkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/hero-background.jpg",
       "imageHint": "clinic reception"
     },
     {
       "id": "about-us",
       "description": "A friendly doctor consulting with a patient.",
-      "imageUrl": "https://images.unsplash.com/photo-1666214278797-b2cc1b12be76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkb2N0b3IlMjBwYXRpZW50fGVufDB8fHx8MTc2MTc4MjU3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/about-us.jpg",
       "imageHint": "doctor patient"
     },
     {
       "id": "team-member-1",
       "description": "Portrait of Dr. Ana Silva.",
-      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NjE3NTAyMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/team-member-1.jpg",
       "imageHint": "woman doctor"
     },
     {
       "id": "team-member-2",
       "description": "Portrait of Dr. João Costa.",
-      "imageUrl": "https://images.unsplash.com/photo-1722938203460-0e4f1108f1f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzYxNzUwMjM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/team-member-2.jpg",
       "imageHint": "man doctor"
     },
     {
       "id": "team-member-3",
       "description": "Portrait of Dr. Sofia Mendes.",
-      "imageUrl": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmZW1hbGUlMjBkb2N0b3J8ZW58MHx8fHwxNzYxODQyMTY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/team-member-3.jpg",
       "imageHint": "female doctor"
     },
     {
       "id": "team-member-4",
       "description": "Portrait of Dr. Carlos Pereira.",
-      "imageUrl": "https://images.unsplash.com/photo-1712215544003-af10130f8eb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwZG9jdG9yfGVufDB8fHx8MTc2MTgzMTQxMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/team-member-4.jpg",
       "imageHint": "male doctor"
     },
     {
       "id": "blog-post-placeholder",
       "description": "A generic placeholder for blog posts.",
-      "imageUrl": "https://images.unsplash.com/photo-1580130037666-564e0f29cbae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcnRpY2xlJTIwY29udGVudHxlbnwwfHx8fDE3NjE4NDcxMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/blog-post-placeholder.jpg",
       "imageHint": "article content"
     }
   ]
