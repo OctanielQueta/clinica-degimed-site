@@ -50,25 +50,29 @@ export default function BlogPreview({ dictionary, lang, posts, currentPage, tota
               <Card key={post.id} className="flex flex-col">
                 <CardHeader className="p-0">
                   {postImage && (
-                    <div className="relative h-48 w-full">
-                      <Image
-                        src={postImage.imageUrl}
-                        alt={postContent.title}
-                        fill
-                        className="object-cover rounded-t-lg"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        data-ai-hint={postImage.imageHint}
-                      />
-                    </div>
+                    <Link href={`/${lang}/blog-post/${post.slug}`}>
+                      <div className="relative h-48 w-full">
+                        <Image
+                          src={postImage.imageUrl}
+                          alt={postContent.title}
+                          fill
+                          className="object-cover rounded-t-lg"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          data-ai-hint={postImage.imageHint}
+                        />
+                      </div>
+                    </Link>
                   )}
                 </CardHeader>
                 <CardContent className="pt-6 flex-grow">
-                  <CardTitle className="text-xl">{postContent.title}</CardTitle>
+                  <CardTitle className="text-xl hover:text-primary">
+                    <Link href={`/${lang}/blog-post/${post.slug}`}>{postContent.title}</Link>
+                  </CardTitle>
                   <p className="mt-2 text-muted-foreground">{postContent.summary}</p>
                 </CardContent>
                 <CardFooter>
                   <Button asChild variant="secondary">
-                    <Link href={`/${lang}/blog/${post.slug}`}>{dictionary.read_more}</Link>
+                    <Link href={`/${lang}/blog-post/${post.slug}`}>{dictionary.read_more}</Link>
                   </Button>
                 </CardFooter>
               </Card>
@@ -85,7 +89,7 @@ export default function BlogPreview({ dictionary, lang, posts, currentPage, tota
                         {dictionary.previous_page}
                     </PaginationPrevious>
                 ) : (
-                    <PaginationPrevious className="pointer-events-none opacity-50">
+                    <PaginationPrevious className="pointer-events-none opacity-50" href="#">
                         {dictionary.previous_page}
                     </PaginationPrevious>
                 )}
@@ -96,7 +100,7 @@ export default function BlogPreview({ dictionary, lang, posts, currentPage, tota
                         {dictionary.next_page}
                     </PaginationNext>
                 ) : (
-                    <PaginationNext className="pointer-events-none opacity-50">
+                    <PaginationNext className="pointer-events-none opacity-50" href="#">
                         {dictionary.next_page}
                     </PaginationNext>
                 )}

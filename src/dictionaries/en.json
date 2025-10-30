@@ -46,15 +46,18 @@
     "posts": {
       "healthy-eating-tips": {
         "title": "10 Tips for a Healthier Diet",
-        "summary": "Discover simple changes you can make to your diet to improve your overall health and well-being."
+        "summary": "Discover simple changes you can make to your diet to improve your overall health and well-being.",
+        "content": "<p>A healthy diet is essential for good health and nutrition. It protects you against many chronic noncommunicable diseases, such as heart disease, diabetes and cancer. Eating a variety of foods and consuming less salt, sugars and saturated and industrially-produced trans-fats, are essential for a healthy diet.</p><p>Here are 10 simple tips to get you started:</p><ol><li>Eat a variety of foods to ensure a balanced intake of nutrients.</li><li>Cut back on salt to no more than 5g per day.</li><li>Reduce use of certain fats and oil.</li><li>Limit sugar intake.</li><li>Drink plenty of water.</li><li>Base your diet on whole grains, vegetables, and fruits.</li><li>Eat moderate portions.</li><li>Get active and be a healthy weight.</li><li>Don't get thirsty.</li><li>Start now! And keep changing gradually.</li></ol>"
       },
       "importance-of-exercise": {
         "title": "The Importance of Regular Exercise",
-        "summary": "Learn about the benefits of physical activity for your body and mind, and how to get started."
+        "summary": "Learn about the benefits of physical activity for your body and mind, and how to get started.",
+        "content": "<p>Regular physical activity is one of the most important things you can do for your health. Being physically active can improve your brain health, help manage weight, reduce the risk of disease, strengthen bones and muscles, and improve your ability to do everyday activities.</p><p>Adults who sit less and do any amount of moderate-to-vigorous physical activity gain some health benefits. Some of the benefits include:</p><ul><li>Improved sleep</li><li>Reduced high blood pressure</li><li>Lower risk of heart disease, stroke, and type 2 diabetes</li><li>Improved mental health and mood</li><li>Stronger bones and muscles</li></ul><p>Aim for at least 150 minutes of moderate-intensity aerobic activity a week, plus muscle-strengthening activities on 2 or more days a week.</p>"
       },
       "managing-stress": {
         "title": "Managing Stress in a Hectic World",
-        "summary": "Find effective strategies for coping with stress and improving your mental resilience."
+        "summary": "Find effective strategies for coping with stress and improving your mental resilience.",
+        "content": "<p>Stress is a normal part of life, but too much stress can take a toll on your physical and mental health. Learning to manage stress is crucial for your well-being.</p><p>Here are some strategies to help you cope:</p><ul><li><strong>Identify your stressors:</strong> Figure out what's causing you stress.</li><li><strong>Practice relaxation techniques:</strong> Try deep breathing, meditation, or yoga.</li><li><strong>Get moving:</strong> Physical activity is a great stress reliever.</li><li><strong>Connect with others:</strong> Talk to friends, family, or a mental health professional.</li><li><strong>Make time for hobbies:</strong> Doing things you enjoy can help you relax.</li><li><strong>Get enough sleep:</strong> Aim for 7-9 hours of quality sleep per night.</li></ul><p>By implementing these strategies, you can reduce the harmful effects of stress and improve your overall quality of life.</p>"
       }
     }
   },
