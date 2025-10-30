@@ -66,7 +66,7 @@ export default async function Home({
       <Hero dictionary={dictionary.hero} lang={lang}/>
       <Services dictionary={augmentedDict} />
       <AboutPreview dictionary={dictionary.about} lang={lang} />
-      <TeamPreview dictionary={dictionary.team} lang={lang} />
+      <TeamPreview dictionary={augmentedDict} lang={lang} />
       <ContactSection dictionary={dictionary.contact} />
     </div>
   );
