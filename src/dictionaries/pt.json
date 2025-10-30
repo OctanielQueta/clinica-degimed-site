@@ -41,6 +41,8 @@
     "title": "Dicas de Saúde e Bem-Estar",
     "subtitle": "Mantenha-se informado com os nossos artigos e conselhos mais recentes.",
     "read_more": "Ler Mais",
+    "previous_page": "Anterior",
+    "next_page": "Próxima",
     "posts": {
       "healthy-eating-tips": {
         "title": "10 Dicas para uma Alimentação Mais Saudável",

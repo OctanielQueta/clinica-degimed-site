@@ -41,6 +41,8 @@
     "title": "Health & Wellness Tips",
     "subtitle": "Stay informed with our latest articles and advice.",
     "read_more": "Read More",
+    "previous_page": "Previous",
+    "next_page": "Next",
     "posts": {
       "healthy-eating-tips": {
         "title": "10 Tips for a Healthier Diet",

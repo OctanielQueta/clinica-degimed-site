@@ -1,16 +1,26 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import { blogPosts } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from '@/components/ui/pagination';
 import type { Locale } from '@/i18n-config';
+
+type BlogPost = {
+  id: number;
+  slug: string;
+  imageId: string;
+};
 
 type BlogPreviewProps = {
   dictionary: {
     title: string;
     subtitle: string;
     read_more: string;
+    previous_page: string;
+    next_page: string;
     posts: {
       [key: string]: {
         title: string;
@@ -19,9 +29,12 @@ type BlogPreviewProps = {
     };
   };
   lang: Locale;
+  posts: BlogPost[];
+  currentPage: number;
+  totalPages: number;
 };
 
-export default function BlogPreview({ dictionary, lang }: BlogPreviewProps) {
+export default function BlogPreview({ dictionary, lang, posts, currentPage, totalPages }: BlogPreviewProps) {
   return (
     <section className="py-16 lg:py-24">
       <div className="container">
@@ -30,7 +43,7 @@ export default function BlogPreview({ dictionary, lang }: BlogPreviewProps) {
           <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">{dictionary.subtitle}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {blogPosts.map(post => {
+          {posts.map(post => {
             const postImage = PlaceHolderImages.find(img => img.id === post.imageId);
             const postContent = dictionary.posts[post.slug];
             return (
@@ -62,6 +75,36 @@ export default function BlogPreview({ dictionary, lang }: BlogPreviewProps) {
             );
           })}
         </div>
+        
+        {totalPages > 1 && (
+            <Pagination className="mt-12">
+            <PaginationContent>
+                <PaginationItem>
+                {currentPage > 1 ? (
+                    <PaginationPrevious href={`/${lang}/blog?page=${currentPage - 1}`}>
+                        {dictionary.previous_page}
+                    </PaginationPrevious>
+                ) : (
+                    <PaginationPrevious className="pointer-events-none opacity-50">
+                        {dictionary.previous_page}
+                    </PaginationPrevious>
+                )}
+                </PaginationItem>
+                <PaginationItem>
+                {currentPage < totalPages ? (
+                    <PaginationNext href={`/${lang}/blog?page=${currentPage + 1}`}>
+                        {dictionary.next_page}
+                    </PaginationNext>
+                ) : (
+                    <PaginationNext className="pointer-events-none opacity-50">
+                        {dictionary.next_page}
+                    </PaginationNext>
+                )}
+                </PaginationItem>
+            </PaginationContent>
+            </Pagination>
+        )}
+
       </div>
     </section>
   );
