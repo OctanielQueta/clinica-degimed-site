@@ -14,7 +14,7 @@ export const services = [
 
 export const team = [
   { id: 1, name: 'Dr. Octávio Queta', specialtyKey: 'cardiology', imageId: 'team-member-1' },
-  { id: 2, name: 'Dr. João Costa', specialtyKey: 'general_practice', imageId: 'team-member-2' },
+  { id: 2, name: 'Dra. Nirina Kumiku', specialtyKey: 'general_practice', imageId: 'team-member-2' },
   { id: 3, name: 'Dr. Sofia Mendes', specialtyKey: 'pediatrics', imageId: 'team-member-3' },
   { id: 4, name: 'Dr. Carlos Pereira', specialtyKey: 'orthopedics', imageId: 'team-member-4' },
 ];

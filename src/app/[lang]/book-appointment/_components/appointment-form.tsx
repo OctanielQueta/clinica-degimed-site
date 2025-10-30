@@ -92,7 +92,7 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true)
     try {
-      const result = await createAppointment(values)
+      const result = await createAppointment(values, lang)
       if (result.success) {
         toast({
           title: dictionary.booking.success_title,
