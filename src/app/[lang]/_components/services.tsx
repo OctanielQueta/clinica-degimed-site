@@ -2,12 +2,14 @@ import { services, getServiceInfo } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Locale } from '@/i18n-config';
 
 type ServicesProps = {
   dictionary: any;
+  lang: Locale;
 };
 
-export default function Services({ dictionary }: ServicesProps) {
+export default function Services({ dictionary, lang }: ServicesProps) {
   return (
     <section className="py-16 lg:py-24 bg-card">
       <div className="container">
@@ -29,7 +31,7 @@ export default function Services({ dictionary }: ServicesProps) {
                   <CardTitle className="text-xl mb-2">{title}</CardTitle>
                   <p className="text-muted-foreground flex-grow">{description}</p>
                   <Button variant="link" asChild className="mt-4">
-                    <Link href="#">{dictionary.services.read_more}</Link>
+                    <Link href={`/${lang}/services/${service.slug}`}>{dictionary.services.read_more}</Link>
                   </Button>
                 </CardContent>
               </Card>

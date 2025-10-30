@@ -25,7 +25,8 @@ export default async function ServicesPage({ params: { lang } }: { params: { lan
         general_practice_title: 'General Practice',
         cardiology_title: 'Cardiology',
         laboratory_title: 'Laboratory',
-        vaccination_title: 'Vaccination',
+        vaccination_title: 'Laboratory',
+        vaccination_desc: 'Immunization services for all ages.',
         neurology_title: 'Neurology',
         orthopedics_title: 'Orthopedics',
         pediatrics_title: 'Pediatrics',
@@ -37,7 +38,7 @@ export default async function ServicesPage({ params: { lang } }: { params: { lan
 
   return (
     <div className="bg-background">
-        <Services dictionary={augmentedDict} />
+        <Services dictionary={augmentedDict} lang={lang} />
     </div>
   )
 }

@@ -23,7 +23,10 @@
   "services": {
     "title": "Nossos Serviços",
     "subtitle": "Oferecemos uma vasta gama de especialidades médicas para cuidar da sua saúde.",
-    "read_more": "Saber Mais"
+    "read_more": "Saber Mais",
+    "specialists_title": "Os Nossos Especialistas Nesta Área",
+    "book_now_title": "Agende uma Consulta de {service}",
+    "book_now_subtitle": "Dê o primeiro passo para o seu bem-estar. Agende a sua consulta com os nossos especialistas."
   },
   "about": {
     "title": "Sobre a DigiHealth Clinic",
