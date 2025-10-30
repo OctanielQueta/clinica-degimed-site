@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { team, getServiceInfo } from '@/lib/data';
+import { team, getServiceInfo, services } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -23,6 +23,10 @@ export default function TeamPreview({ dictionary, lang }: TeamPreviewProps) {
           {team.map(member => {
             const memberImage = PlaceHolderImages.find(img => img.id === member.imageId);
             const { title: specialty } = getServiceInfo(member.specialtyKey, dictionary);
+            const service = services.find(s => s.id === member.specialtyKey);
+            
+            const appointmentLink = `/${lang}/book-appointment${service ? `?service=${service.slug}` : ''}`;
+
             return (
               <Card key={member.id} className="text-center flex flex-col">
                 <CardContent className="pt-6 flex-grow">
@@ -43,7 +47,7 @@ export default function TeamPreview({ dictionary, lang }: TeamPreviewProps) {
                 </CardContent>
                 <CardFooter>
                    <Button asChild variant="outline" className="w-full">
-                     <Link href={`/${lang}/book-appointment`}>{dictionary.team.book_with} {member.name.split(' ')[1]}</Link>
+                     <Link href={appointmentLink}>{dictionary.team.book_with} {member.name.split(' ')[0]}</Link>
                    </Button>
                 </CardFooter>
               </Card>

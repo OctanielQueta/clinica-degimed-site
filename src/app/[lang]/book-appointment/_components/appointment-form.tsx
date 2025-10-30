@@ -33,7 +33,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { services, getServiceInfo } from '@/lib/data'
+import { services, getServiceInfo, timeSlots } from '@/lib/data'
 import { useToast } from '@/hooks/use-toast'
 import { createAppointment } from '../actions'
 import { Loader2 } from 'lucide-react'
@@ -52,18 +52,30 @@ const formSchema = z.object({
   contactMethod: z.enum(['email', 'whatsapp']),
 })
 
-export default function AppointmentForm({ dictionary, lang }: { dictionary: any, lang: Locale }) {
+type AppointmentFormProps = {
+  dictionary: any;
+  lang: Locale;
+  serviceSlug?: string;
+}
+
+export default function AppointmentForm({ dictionary, lang, serviceSlug }: AppointmentFormProps) {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date())
   const [selectedTime, setSelectedTime] = useState<string | undefined>()
   const [isLoading, setIsLoading] = useState(false)
   const { toast } = useToast()
-  
+
+  const defaultService = services.find(s => s.slug === serviceSlug);
+  const defaultServiceId = defaultService?.id;
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
         contactMethod: 'email',
+        service: defaultServiceId || '',
     }
   })
+  
+  const locale = lang === 'en' ? enUS : pt;
 
   const handleDateSelect = (date: Date | undefined) => {
     setSelectedDate(date)
@@ -86,7 +98,12 @@ export default function AppointmentForm({ dictionary, lang }: { dictionary: any,
           title: dictionary.booking.success_title,
           description: result.message,
         })
-        form.reset();
+        form.reset({
+          patientName: '',
+          contactDetails: '',
+          service: '',
+          contactMethod: 'email',
+        });
         setSelectedDate(new Date());
         setSelectedTime(undefined);
 
@@ -104,8 +121,6 @@ export default function AppointmentForm({ dictionary, lang }: { dictionary: any,
         setIsLoading(false)
     }
   }
-
-  const locale = lang === 'en' ? enUS : pt;
 
   return (
     <div className="grid md:grid-cols-2 gap-12">
@@ -192,7 +207,7 @@ export default function AppointmentForm({ dictionary, lang }: { dictionary: any,
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{dictionary.booking.service_label}</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder={dictionary.booking.service_placeholder} />
@@ -202,7 +217,7 @@ export default function AppointmentForm({ dictionary, lang }: { dictionary: any,
                           {services.map(service => {
                              const { title } = getServiceInfo(service.id, dictionary);
                              return (
-                                <SelectItem key={service.id} value={title}>
+                                <SelectItem key={service.id} value={service.id}>
                                     {title}
                                 </SelectItem>
                              )

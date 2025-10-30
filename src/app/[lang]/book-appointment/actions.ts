@@ -3,6 +3,9 @@
 import { z } from 'zod'
 import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
 import { format } from 'date-fns'
+import { getServiceInfo } from '@/lib/data'
+import { getDictionary } from '@/lib/get-dictionary'
+import { i18n } from '@/i18n-config'
 
 const formSchema = z.object({
   date: z.date(),
@@ -20,18 +23,23 @@ export async function createAppointment(values: z.infer<typeof formSchema>) {
     return { success: false, message: 'Invalid form data.' }
   }
 
-  const { date, time, ...rest } = validatedFields.data
+  const { date, time, service: serviceId, ...rest } = validatedFields.data
 
   const [hours, minutes] = time.split(':').map(Number)
   const appointmentDateTime = new Date(date)
   appointmentDateTime.setHours(hours, minutes)
   
   const formattedDateTime = format(appointmentDateTime, "yyyy-MM-dd'T'HH:mm:ss");
+  
+  // We need a dictionary to get the service name. We'll just use the default locale.
+  const dictionary = await getDictionary(i18n.defaultLocale);
+  const { title: serviceName } = getServiceInfo(serviceId, dictionary);
 
   try {
     const confirmationResult = await sendAppointmentConfirmation({
       ...rest,
       appointmentDateTime: formattedDateTime,
+      service: serviceName,
     })
 
     if (!confirmationResult.confirmationSent) {

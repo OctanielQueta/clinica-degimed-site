@@ -4,10 +4,13 @@ import AppointmentForm from './_components/appointment-form'
 
 export default async function BookAppointmentPage({
   params: { lang },
+  searchParams,
 }: {
   params: { lang: Locale }
+  searchParams?: { [key: string]: string | string[] | undefined }
 }) {
   const dictionary = await getDictionary(lang)
+  const serviceSlug = searchParams?.service as string | undefined;
 
   return (
     <div className="container py-16 lg:py-24">
@@ -19,7 +22,7 @@ export default async function BookAppointmentPage({
           {dictionary.booking.subtitle}
         </p>
       </div>
-      <AppointmentForm dictionary={dictionary} lang={lang} />
+      <AppointmentForm dictionary={dictionary} lang={lang} serviceSlug={serviceSlug} />
     </div>
   )
 }
