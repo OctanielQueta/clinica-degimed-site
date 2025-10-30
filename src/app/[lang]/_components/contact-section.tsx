@@ -63,8 +63,17 @@ export default function ContactSection({ dictionary }: ContactSectionProps) {
               </div>
             </div>
           </div>
-          <div className="h-80 w-full bg-muted rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground">Map Placeholder</p>
+          <div className="h-80 w-full rounded-lg overflow-hidden shadow-lg">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.593739815024!2d13.23293807501708!3d-8.824558291244015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a51f3a8302517cf%3A0x27f5835be2b1c676!2sAv.%20Comandante%20Val%C3%B3dia%2C%20Luanda%2C%20Angola!5e0!3m2!1sen!2sus!4v1721920042456!5m2!1sen!2sus"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Google Maps view of DigiHealth Clinic location"
+            ></iframe>
           </div>
         </div>
       </div>

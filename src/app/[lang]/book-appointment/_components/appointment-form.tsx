@@ -37,6 +37,7 @@ import { services, timeSlots, getServiceInfo } from '@/lib/data'
 import { useToast } from '@/hooks/use-toast'
 import { createAppointment } from '../actions'
 import { Loader2 } from 'lucide-react'
+import type { Locale } from '@/i18n-config';
 
 const formSchema = z.object({
   date: z.date({
@@ -51,7 +52,7 @@ const formSchema = z.object({
   contactMethod: z.enum(['email', 'whatsapp']),
 })
 
-export default function AppointmentForm({ dictionary }: { dictionary: any }) {
+export default function AppointmentForm({ dictionary, lang }: { dictionary: any, lang: Locale }) {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date())
   const [selectedTime, setSelectedTime] = useState<string | undefined>()
   const [isLoading, setIsLoading] = useState(false)
@@ -104,7 +105,7 @@ export default function AppointmentForm({ dictionary }: { dictionary: any }) {
     }
   }
 
-  const locale = dictionary.header.home === 'Home' ? enUS : pt;
+  const locale = lang === 'en' ? enUS : pt;
 
   return (
     <div className="grid md:grid-cols-2 gap-12">

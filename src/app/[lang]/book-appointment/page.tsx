@@ -49,7 +49,7 @@ export default async function BookAppointmentPage({
           {dictionary.booking.subtitle}
         </p>
       </div>
-      <AppointmentForm dictionary={augmentedDict} />
+      <AppointmentForm dictionary={augmentedDict} lang={lang} />
     </div>
   )
 }
