@@ -40,7 +40,21 @@
   "blog": {
     "title": "Dicas de Saúde e Bem-Estar",
     "subtitle": "Mantenha-se informado com os nossos artigos e conselhos mais recentes.",
-    "read_more": "Ler Mais"
+    "read_more": "Ler Mais",
+    "posts": {
+      "healthy-eating-tips": {
+        "title": "10 Dicas para uma Alimentação Mais Saudável",
+        "summary": "Descubra mudanças simples que pode fazer na sua alimentação para melhorar a sua saúde e bem-estar geral."
+      },
+      "importance-of-exercise": {
+        "title": "A Importância do Exercício Regular",
+        "summary": "Saiba mais sobre os benefícios da atividade física para o corpo e a mente, e como começar."
+      },
+      "managing-stress": {
+        "title": "Gerir o Stress num Mundo Agitado",
+        "summary": "Encontre estratégias eficazes para lidar com o stress e melhorar a sua resiliência mental."
+      }
+    }
   },
   "contact": {
     "title": "Entre em Contacto",

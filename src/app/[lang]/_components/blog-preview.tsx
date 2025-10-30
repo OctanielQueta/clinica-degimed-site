@@ -11,6 +11,12 @@ type BlogPreviewProps = {
     title: string;
     subtitle: string;
     read_more: string;
+    posts: {
+      [key: string]: {
+        title: string;
+        summary: string;
+      };
+    };
   };
   lang: Locale;
 };
@@ -26,6 +32,7 @@ export default function BlogPreview({ dictionary, lang }: BlogPreviewProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {blogPosts.map(post => {
             const postImage = PlaceHolderImages.find(img => img.id === post.imageId);
+            const postContent = dictionary.posts[post.slug];
             return (
               <Card key={post.id} className="flex flex-col">
                 <CardHeader className="p-0">
@@ -33,7 +40,7 @@ export default function BlogPreview({ dictionary, lang }: BlogPreviewProps) {
                     <div className="relative h-48 w-full">
                       <Image
                         src={postImage.imageUrl}
-                        alt={post.title}
+                        alt={postContent.title}
                         fill
                         className="object-cover rounded-t-lg"
                         sizes="(max-width: 768px) 100vw, 33vw"
@@ -43,8 +50,8 @@ export default function BlogPreview({ dictionary, lang }: BlogPreviewProps) {
                   )}
                 </CardHeader>
                 <CardContent className="pt-6 flex-grow">
-                  <CardTitle className="text-xl">{post.title}</CardTitle>
-                  <p className="mt-2 text-muted-foreground">{post.summary}</p>
+                  <CardTitle className="text-xl">{postContent.title}</CardTitle>
+                  <p className="mt-2 text-muted-foreground">{postContent.summary}</p>
                 </CardContent>
                 <CardFooter>
                   <Button asChild variant="secondary">

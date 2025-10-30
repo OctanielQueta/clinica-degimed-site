@@ -20,9 +20,9 @@ export const team = [
 ];
 
 export const blogPosts = [
-  { id: 1, slug: 'healthy-eating-tips', title: '10 Tips for a Healthier Diet', summary: 'Discover simple changes you can make to your diet to improve your overall health and well-being.', imageId: 'blog-post-1' },
-  { id: 2, slug: 'importance-of-exercise', title: 'The Importance of Regular Exercise', summary: 'Learn about the benefits of physical activity for your body and mind, and how to get started.', imageId: 'blog-post-2' },
-  { id: 3, slug: 'managing-stress', title: 'Managing Stress in a Hectic World', summary: 'Find effective strategies for coping with stress and improving your mental resilience.', imageId: 'blog-post-3' },
+  { id: 1, slug: 'healthy-eating-tips', imageId: 'blog-post-1' },
+  { id: 2, slug: 'importance-of-exercise', imageId: 'blog-post-2' },
+  { id: 3, slug: 'managing-stress', imageId: 'blog-post-3' },
 ];
 
 export const timeSlots = [

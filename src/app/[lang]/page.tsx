@@ -4,7 +4,6 @@ import Hero from "./_components/hero";
 import Services from "./_components/services";
 import AboutPreview from "./_components/about-preview";
 import TeamPreview from "./_components/team-preview";
-import BlogPreview from "./_components/blog-preview";
 import ContactSection from "./_components/contact-section";
 
 export default async function Home({
@@ -68,7 +67,6 @@ export default async function Home({
       <Services dictionary={augmentedDict} />
       <AboutPreview dictionary={dictionary.about} lang={lang} />
       <TeamPreview dictionary={dictionary.team} lang={lang} />
-      <BlogPreview dictionary={dictionary.blog} lang={lang}/>
       <ContactSection dictionary={dictionary.contact} />
     </div>
   );

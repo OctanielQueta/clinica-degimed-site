@@ -40,7 +40,21 @@
   "blog": {
     "title": "Health & Wellness Tips",
     "subtitle": "Stay informed with our latest articles and advice.",
-    "read_more": "Read More"
+    "read_more": "Read More",
+    "posts": {
+      "healthy-eating-tips": {
+        "title": "10 Tips for a Healthier Diet",
+        "summary": "Discover simple changes you can make to your diet to improve your overall health and well-being."
+      },
+      "importance-of-exercise": {
+        "title": "The Importance of Regular Exercise",
+        "summary": "Learn about the benefits of physical activity for your body and mind, and how to get started."
+      },
+      "managing-stress": {
+        "title": "Managing Stress in a Hectic World",
+        "summary": "Find effective strategies for coping with stress and improving your mental resilience."
+      }
+    }
   },
   "contact": {
     "title": "Get in Touch",
