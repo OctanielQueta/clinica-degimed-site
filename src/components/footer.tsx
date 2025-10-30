@@ -61,6 +61,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
         </div>
         <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
           <p>{dictionary.footer.copyright.replace('{year}', currentYear.toString())}</p>
+          <p className="mt-2">Feito por Octávio Queta</p>
         </div>
       </div>
     </footer>
