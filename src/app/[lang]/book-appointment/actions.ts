@@ -3,9 +3,7 @@
 import { z } from 'zod'
 import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
 import { getServiceInfo } from '@/lib/data'
-import { getDictionary } from '@/lib/get-dictionary'
-import { i18n } from '@/i18n-config'
-import { format } from 'date-fns'
+import { i18n, type Locale } from '@/i18n-config'
 
 const formSchema = z.object({
   date: z.date(),
@@ -24,14 +22,14 @@ const dictionaries = {
   pt: () => import('@/dictionaries/pt.json').then((module) => module.default),
 }
 
-async function getServiceName(serviceId: string, lang: 'en' | 'pt') {
+async function getServiceName(serviceId: string, lang: Locale) {
     const dictionary = await dictionaries[lang]();
     const { title: serviceName } = getServiceInfo(serviceId, dictionary);
     return serviceName;
 }
 
 
-export async function createAppointment(values: FormValues, lang: 'en' | 'pt') {
+export async function createAppointment(values: FormValues, lang: Locale) {
   const validatedFields = formSchema.safeParse(values)
 
   if (!validatedFields.success) {
@@ -42,10 +40,10 @@ export async function createAppointment(values: FormValues, lang: 'en' | 'pt') {
 
   const [hours, minutes] = time.split(':').map(Number)
   const appointmentDateTime = new Date(date)
-  appointmentDateTime.setHours(hours, minutes)
+  appointmentDateTime.setHours(hours, minutes, 0, 0)
   
-  // Format the date and time in a simple, non-locale-dependent way for the backend/AI
-  const formattedDateTime = format(appointmentDateTime, "yyyy-MM-dd'T'HH:mm:ss");
+  // Format the date and time in a simple, non-locale-dependent way (ISO string)
+  const formattedDateTime = appointmentDateTime.toISOString();
   
   const serviceName = await getServiceName(serviceId, lang);
 

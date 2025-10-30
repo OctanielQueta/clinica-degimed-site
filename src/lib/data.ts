@@ -15,9 +15,11 @@ export const services = [
 export const team = [
   { id: 1, name: 'Dr. Octávio Queta', specialtyKey: 'cardiology', imageId: 'team-member-1' },
   { id: 2, name: 'Dra. Nirina Kumiku', specialtyKey: 'general_practice', imageId: 'team-member-2' },
-  { id: 3, name: 'Dr. Sofia Mendes', specialtyKey: 'pediatrics', imageId: 'team-member-3' },
+  { id: 3, name: 'Dra. Teresa Amaro', specialtyKey: 'pediatrics', imageId: 'team-member-3' },
   { id: 4, name: 'Dr. Aiuka Machado', specialtyKey: 'orthopedics', imageId: 'team-member-4' },
 ];
+
+export const blogPosts = [];
 
 export const timeSlots = [
   '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
