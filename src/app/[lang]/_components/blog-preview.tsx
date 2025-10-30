@@ -12,6 +12,8 @@ type BlogPost = {
   id: number;
   slug: string;
   imageId: string;
+  title: string;
+  summary: string;
 };
 
 type BlogPreviewProps = {
@@ -21,12 +23,7 @@ type BlogPreviewProps = {
     read_more: string;
     previous_page: string;
     next_page: string;
-    posts: {
-      [key: string]: {
-        title: string;
-        summary: string;
-      };
-    };
+    no_posts: string;
   };
   lang: Locale;
   posts: BlogPost[];
@@ -42,43 +39,49 @@ export default function BlogPreview({ dictionary, lang, posts, currentPage, tota
           <h2 className="text-3xl font-bold font-headline">{dictionary.title}</h2>
           <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">{dictionary.subtitle}</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {posts.map(post => {
-            const postImage = PlaceHolderImages.find(img => img.id === post.imageId);
-            const postContent = dictionary.posts[post.slug];
-            return (
-              <Card key={post.id} className="flex flex-col">
-                <CardHeader className="p-0">
-                  {postImage && (
-                    <Link href={`/${lang}/blog-post/${post.slug}`}>
-                      <div className="relative h-48 w-full">
-                        <Image
-                          src={postImage.imageUrl}
-                          alt={postContent.title}
-                          fill
-                          className="object-cover rounded-t-lg"
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          data-ai-hint={postImage.imageHint}
-                        />
-                      </div>
-                    </Link>
-                  )}
-                </CardHeader>
-                <CardContent className="pt-6 flex-grow">
-                  <CardTitle className="text-xl hover:text-primary">
-                    <Link href={`/${lang}/blog-post/${post.slug}`}>{postContent.title}</Link>
-                  </CardTitle>
-                  <p className="mt-2 text-muted-foreground">{postContent.summary}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild variant="secondary">
-                    <Link href={`/${lang}/blog-post/${post.slug}`}>{dictionary.read_more}</Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
-        </div>
+
+        {posts.length === 0 ? (
+          <div className="text-center text-muted-foreground py-16">
+            <p>{dictionary.no_posts}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {posts.map(post => {
+              const postImage = PlaceHolderImages.find(img => img.id === post.imageId) || PlaceHolderImages.find(img => img.id === 'blog-post-placeholder');
+              return (
+                <Card key={post.id} className="flex flex-col">
+                  <CardHeader className="p-0">
+                    {postImage && (
+                      <Link href={`/${lang}/blog-post/${post.slug}`}>
+                        <div className="relative h-48 w-full">
+                          <Image
+                            src={postImage.imageUrl}
+                            alt={post.title}
+                            fill
+                            className="object-cover rounded-t-lg"
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            data-ai-hint={postImage.imageHint}
+                          />
+                        </div>
+                      </Link>
+                    )}
+                  </CardHeader>
+                  <CardContent className="pt-6 flex-grow">
+                    <CardTitle className="text-xl hover:text-primary">
+                      <Link href={`/${lang}/blog-post/${post.slug}`}>{post.title}</Link>
+                    </CardTitle>
+                    <p className="mt-2 text-muted-foreground">{post.summary}</p>
+                  </CardContent>
+                  <CardFooter>
+                    <Button asChild variant="secondary">
+                      <Link href={`/${lang}/blog-post/${post.slug}`}>{dictionary.read_more}</Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              );
+            })}
+          </div>
+        )}
         
         {totalPages > 1 && (
             <Pagination className="mt-12">

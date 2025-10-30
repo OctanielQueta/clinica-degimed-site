@@ -15,9 +15,12 @@ export default async function BlogPage({
   const dictionary = await getDictionary(lang);
   
   const currentPage = Number(searchParams?.['page'] || '1');
-  const totalPages = Math.ceil(blogPosts.length / POSTS_PER_PAGE);
+  
+  // In a real app, you would fetch posts from a database here
+  const posts: any[] = [];
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
 
-  const paginatedPosts = blogPosts.slice(
+  const paginatedPosts = posts.slice(
     (currentPage - 1) * POSTS_PER_PAGE,
     currentPage * POSTS_PER_PAGE
   );

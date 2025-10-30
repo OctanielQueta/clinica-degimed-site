@@ -19,11 +19,7 @@ export const team = [
   { id: 4, name: 'Dr. Carlos Pereira', specialty: 'Orthopedics', imageId: 'team-member-4' },
 ];
 
-export const blogPosts = [
-  { id: 1, slug: 'healthy-eating-tips', imageId: 'blog-post-1' },
-  { id: 2, slug: 'importance-of-exercise', imageId: 'blog-post-2' },
-  { id: 3, slug: 'managing-stress', imageId: 'blog-post-3' },
-];
+export const blogPosts: { id: number, slug: string, imageId: string }[] = [];
 
 export const timeSlots = [
   '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',

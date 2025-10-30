@@ -37,22 +37,10 @@
       "imageHint": "male doctor"
     },
     {
-      "id": "blog-post-1",
-      "description": "Image for a blog post about healthy eating.",
-      "imageUrl": "https://images.unsplash.com/photo-1606756790138-261d2b21cd75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjE3OTMzNTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "healthy food"
-    },
-    {
-      "id": "blog-post-2",
-      "description": "Image for a blog post about regular exercise.",
-      "imageUrl": "https://images.unsplash.com/photo-1642506539297-6021bf65badc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBqb2dnaW5nfGVufDB8fHx8MTc2MTc0MDQ1MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person jogging"
-    },
-    {
-      "id": "blog-post-3",
-      "description": "Image for a blog post about mental health.",
-      "imageUrl": "https://images.unsplash.com/photo-1701416050643-60f29e3ff526?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FsbSUyMG1lZGl0YXRpb258ZW58MHx8fHwxNzYxNzc5Mjk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "calm meditation"
+      "id": "blog-post-placeholder",
+      "description": "A generic placeholder for blog posts.",
+      "imageUrl": "https://images.unsplash.com/photo-1580130037666-564e0f29cbae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcnRpY2xlJTIwY29udGVudHxlbnwwfHx8fDE3NjE4NDcxMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "article content"
     }
   ]
 }

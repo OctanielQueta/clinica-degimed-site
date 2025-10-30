@@ -43,23 +43,7 @@
     "read_more": "Ler Mais",
     "previous_page": "Anterior",
     "next_page": "Próxima",
-    "posts": {
-      "healthy-eating-tips": {
-        "title": "10 Dicas para uma Alimentação Mais Saudável",
-        "summary": "Descubra mudanças simples que pode fazer na sua alimentação para melhorar a sua saúde e bem-estar geral.",
-        "content": "<p>Uma alimentação saudável é essencial para uma boa saúde e nutrição. Protege-o contra muitas doenças crónicas não transmissíveis, como doenças cardíacas, diabetes e cancro. Comer uma variedade de alimentos e consumir menos sal, açúcares e gorduras saturadas e trans produzidas industrialmente, são essenciais para uma dieta saudável.</p><p>Aqui estão 10 dicas simples para começar:</p><ol><li>Coma uma variedade de alimentos para garantir uma ingestão equilibrada de nutrientes.</li><li>Reduza o sal para não mais de 5g por dia.</li><li>Reduza o uso de certas gorduras e óleos.</li><li>Limite a ingestão de açúcar.</li><li>Beba muita água.</li><li>Baseie a sua dieta em grãos integrais, vegetais e frutas.</li><li>Coma porções moderadas.</li><li>Faça exercício e mantenha um peso saudável.</li><li>Não fique com sede.</li><li>Comece agora! E continue a mudar gradualmente.</li></ol>"
-      },
-      "importance-of-exercise": {
-        "title": "A Importância do Exercício Regular",
-        "summary": "Saiba mais sobre os benefícios da atividade física para o corpo e a mente, e como começar.",
-        "content": "<p>A atividade física regular é uma das coisas mais importantes que pode fazer pela sua saúde. Ser fisicamente ativo pode melhorar a saúde do cérebro, ajudar a controlar o peso, reduzir o risco de doenças, fortalecer os ossos e músculos e melhorar a sua capacidade de realizar atividades diárias.</p><p>Adultos que se sentam menos e fazem qualquer quantidade de atividade física moderada a vigorosa obtêm alguns benefícios para a saúde. Alguns dos benefícios incluem:</p><ul><li>Melhora do sono</li><li>Redução da pressão alta</li><li>Menor risco de doenças cardíacas, derrame e diabetes tipo 2</li><li>Melhora da saúde mental e do humor</li><li>Ossos e músculos mais fortes</li></ul><p>Tente fazer pelo menos 150 minutos de atividade aeróbica de intensidade moderada por semana, além de atividades de fortalecimento muscular em 2 ou mais dias por semana.</p>"
-      },
-      "managing-stress": {
-        "title": "Gerir o Stress num Mundo Agitado",
-        "summary": "Encontre estratégias eficazes para lidar com o stress e melhorar a sua resiliência mental.",
-        "content": "<p>O stress é uma parte normal da vida, mas o excesso de stress pode afetar a sua saúde física e mental. Aprender a gerir o stress é crucial para o seu bem-estar.</p><p>Aqui estão algumas estratégias para o ajudar a lidar com a situação:</p><ul><li><strong>Identifique os seus stressores:</strong> Descubra o que lhe está a causar stress.</li><li><strong>Pratique técnicas de relaxamento:</strong> Experimente respiração profunda, meditação ou ioga.</li><li><strong>Mexa-se:</strong> A atividade física é um ótimo aliviador de stress.</li><li><strong>Conecte-se com os outros:</strong> Converse com amigos, familiares ou um profissional de saúde mental.</li><li><strong>Reserve tempo para hobbies:</strong> Fazer coisas de que gosta pode ajudá-lo a relaxar.</li><li><strong>Durma o suficiente:</strong> Tente dormir de 7 a 9 horas de sono de qualidade por noite.</li></ul><p>Ao implementar estas estratégias, pode reduzir os efeitos nocivos do stress e melhorar a sua qualidade de vida geral.</p>"
-      }
-    }
+    "no_posts": "Ainda não há artigos publicados. Volte em breve!"
   },
   "contact": {
     "title": "Entre em Contacto",
