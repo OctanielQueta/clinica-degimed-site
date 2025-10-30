@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
 import { format } from 'date-fns'
+import { enUS, pt } from 'date-fns/locale'
 import { getServiceInfo } from '@/lib/data'
 import { getDictionary } from '@/lib/get-dictionary'
 import { i18n } from '@/i18n-config'
@@ -29,7 +30,9 @@ export async function createAppointment(values: z.infer<typeof formSchema>) {
   const appointmentDateTime = new Date(date)
   appointmentDateTime.setHours(hours, minutes)
   
-  const formattedDateTime = format(appointmentDateTime, "yyyy-MM-dd'T'HH:mm:ss");
+  // This needs a locale to format correctly, but we don't know the user's lang here easily.
+  // The AI flow expects ISO format, so let's format it that way.
+  const formattedDateTime = appointmentDateTime.toISOString();
   
   // We need a dictionary to get the service name. We'll just use the default locale.
   const dictionary = await getDictionary(i18n.defaultLocale);
