@@ -5,6 +5,7 @@ import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-co
 import { getServiceInfo } from '@/lib/data'
 import { getDictionary } from '@/lib/get-dictionary'
 import { i18n } from '@/i18n-config'
+import { format } from 'date-fns'
 
 const formSchema = z.object({
   date: z.date(),
@@ -18,8 +19,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 // We need a dictionary to get the service name.
-// Since this is a server action, we can't reliably know the user's current language.
-// We'll fetch both dictionaries and decide which one to use based on a lang parameter.
 const dictionaries = {
   en: () => import('@/dictionaries/en.json').then((module) => module.default),
   pt: () => import('@/dictionaries/pt.json').then((module) => module.default),
@@ -45,7 +44,8 @@ export async function createAppointment(values: FormValues, lang: 'en' | 'pt') {
   const appointmentDateTime = new Date(date)
   appointmentDateTime.setHours(hours, minutes)
   
-  const formattedDateTime = appointmentDateTime.toISOString();
+  // Format the date and time in a simple, non-locale-dependent way for the backend/AI
+  const formattedDateTime = format(appointmentDateTime, "yyyy-MM-dd'T'HH:mm:ss");
   
   const serviceName = await getServiceName(serviceId, lang);
 
@@ -63,13 +63,17 @@ export async function createAppointment(values: FormValues, lang: 'en' | 'pt') {
     // Here you would typically save the appointment to your database
     console.log('Appointment created and confirmation sent:', validatedFields.data)
     
-    return { success: true, message: confirmationResult.message }
+    // Use the user's current language for the success message
+    const dictionary = await dictionaries[lang]();
+    return { success: true, message: dictionary.booking.success_message }
 
   } catch (error) {
     console.error('Appointment creation failed:', error)
+    // Use the user's current language for the error message
+    const dictionary = await dictionaries[lang]();
     return {
       success: false,
-      message: error instanceof Error ? error.message : 'An unexpected error occurred.',
+      message: error instanceof Error ? error.message : dictionary.booking.error_message,
     }
   }
 }
