@@ -35,18 +35,26 @@ const sendAppointmentConfirmationPrompt = ai.definePrompt({
   name: 'sendAppointmentConfirmationPrompt',
   input: {schema: SendAppointmentConfirmationInputSchema},
   output: {schema: SendAppointmentConfirmationOutputSchema},
-  prompt: `You are an automated assistant for Clínica DegiMed, responsible for sending appointment confirmations.
+  prompt: `You are an automated assistant for Clínica DegiMed. Your task is to process an appointment request and confirm if it can be logged.
 
   Patient Name: {{{patientName}}}
   Appointment Date/Time (ISO 8601): {{{appointmentDateTime}}}
   Service ID: {{{service}}}
+  Contact Method: {{{contactMethod}}}
+  Contact Details: {{{contactDetails}}}
 
-  Based on the preferred contact method ({{{contactMethod}}}), formulate a confirmation message to be theoretically sent to the patient at {{{contactDetails}}}. The message should confirm the appointment details clearly. Do NOT attempt to format the date or time in a "friendly" way. State the date and time exactly as provided in the input.
+  Based on the data provided, decide if a confirmation can be sent. Respond ONLY with the following JSON format. Do not add any extra text or explanations.
 
-  Respond in the following JSON format, indicating if the theoretical message was successfully formulated.
+  If the data is valid, respond with:
   {
     "confirmationSent": true,
-    "message": "Confirmation message confirming the appointment for the given date and time and service."
+    "message": "Appointment data is valid and logged for confirmation."
+  }
+  
+  If any data seems invalid or missing, respond with:
+  {
+    "confirmationSent": false,
+    "message": "Appointment data is invalid."
   }`,
 });
 
@@ -61,18 +69,15 @@ const sendAppointmentConfirmationFlow = ai.defineFlow(
       const {output} = await sendAppointmentConfirmationPrompt(input);
       
       if (!output) {
-        return {
-          confirmationSent: false,
-          message: "The AI model did not return a valid output.",
-        };
+        throw new Error("The AI model did not return a valid output.");
       }
       
-      console.log(`Generated confirmation for ${input.contactMethod} to ${input.contactDetails}: ${output.message}`);
+      // Log the theoretical action
+      console.log(`Confirmation check for ${input.patientName} complete. Status: ${output.confirmationSent}. Message: ${output.message}`);
 
-      return {
-        confirmationSent: output.confirmationSent,
-        message: output.message,
-      };
+      // Return the structured object from the AI model
+      return output;
+
     } catch (error: any) {
       console.error('Failed to process confirmation flow:', error);
       return {
