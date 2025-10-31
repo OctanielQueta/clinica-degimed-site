@@ -39,6 +39,7 @@ import { createAppointment } from '../actions'
 import { Loader2 } from 'lucide-react'
 import type { Locale } from '@/i18n-config';
 
+// The form schema on the client still uses z.date for the calendar picker
 const formSchema = z.object({
   date: z.date({
     required_error: 'A date is required.',
@@ -92,7 +93,14 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true)
     try {
-      const result = await createAppointment(values, lang)
+      // **THE FIX**: Convert the date to a 'yyyy-MM-dd' string before sending to the server action.
+      const valuesWithStringDate = {
+        ...values,
+        date: format(values.date, 'yyyy-MM-dd'),
+      };
+
+      const result = await createAppointment(valuesWithStringDate, lang)
+
       if (result.success) {
         toast({
           title: dictionary.booking.success_title,
@@ -108,7 +116,6 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
         setSelectedTime(undefined);
 
       } else {
-        // Use the message from the server if available, otherwise use generic error
         const description = result.message || dictionary.booking.error_message;
         throw new Error(description);
       }

@@ -5,7 +5,7 @@ import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-co
 import { i18n, type Locale } from '@/i18n-config'
 
 const formSchema = z.object({
-  date: z.date(),
+  date: z.string(), // Changed from z.date() to z.string()
   time: z.string(),
   patientName: z.string(),
   contactDetails: z.string(),
@@ -25,10 +25,16 @@ export async function createAppointment(values: FormValues, lang: Locale) {
   const { date, time, service, ...rest } = validatedFields.data
 
   const [hours, minutes] = time.split(':').map(Number)
+  
+  // Create Date object from the string 'YYYY-MM-DD'
   const appointmentDateTime = new Date(date)
   appointmentDateTime.setHours(hours, minutes, 0, 0)
   
-  const formattedDateTime = appointmentDateTime.toISOString();
+  // Adjust for timezone to ensure ISO string is correct
+  const timezoneOffset = appointmentDateTime.getTimezoneOffset() * 60000;
+  const adjustedDate = new Date(appointmentDateTime.getTime() - timezoneOffset);
+  const formattedDateTime = adjustedDate.toISOString();
+
 
   try {
     const confirmationResult = await sendAppointmentConfirmation({
@@ -38,20 +44,16 @@ export async function createAppointment(values: FormValues, lang: Locale) {
     })
 
     if (!confirmationResult.confirmationSent) {
-      // The AI flow failed, return an unsuccessful status
       console.error('AI Confirmation failed:', confirmationResult.message);
       return { success: false, message: confirmationResult.message || 'AI flow failed.' }
     }
 
-    // Here you would typically save the appointment to your database
     console.log('Appointment created and confirmation sent:', validatedFields.data)
     
-    // Return a simple success status
     return { success: true }
 
   } catch (error) {
     console.error('Appointment creation failed:', error)
-    // Return a simple failure status
     return {
       success: false,
       message: error instanceof Error ? error.message : "An unknown error occurred.",
