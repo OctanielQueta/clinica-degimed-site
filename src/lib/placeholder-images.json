@@ -37,16 +37,16 @@
       "imageHint": "male doctor"
     },
     {
+      "id": "logo",
+      "description": "Clínica DegiMed Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1667840579428-599d8e942363?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbGluaWMlMjBsb2dvfGVufDB8fHx8MTc2MTg2MDI5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clinic logo"
+    },
+    {
       "id": "blog-post-placeholder",
       "description": "A generic placeholder for blog posts.",
       "imageUrl": "https://images.unsplash.com/photo-1622249504895-5b2e35c5ef85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXJ0aWNsZSUyMGNvbnRlbnR8ZW58MHx8fHwxNzYxODQ3MTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "article content"
-    },
-    {
-      "id": "logo",
-      "description": "Clínica DegiMed Logo",
-      "imageUrl": "https://images.unsplash.com/photo-1529612700005-e35377bf1415?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NjE4MzAwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "company logo"
     }
   ]
 }
