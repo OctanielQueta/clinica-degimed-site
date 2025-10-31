@@ -35,11 +35,9 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { services, getServiceInfo, timeSlots } from '@/lib/data'
 import { useToast } from '@/hooks/use-toast'
-import { createAppointment } from '@/app/_actions/appointment-actions'
 import { Loader2 } from 'lucide-react'
 import type { Locale } from '@/i18n-config';
 
-// The client-side form schema remains the same for validation purposes.
 const formSchema = z.object({
   date: z.date({
     required_error: 'A date is required.',
@@ -93,22 +91,28 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true)
     try {
-      // Combine date and time on the client and create the ISO string.
       const { date, time, ...rest } = values;
       const [hours, minutes] = time.split(':').map(Number);
       
       const combinedDateTime = new Date(date);
       combinedDateTime.setHours(hours, minutes, 0, 0);
 
-      // Adjust for timezone to create a correct ISO string for the user's local time
       const timezoneOffset = combinedDateTime.getTimezoneOffset() * 60000;
       const localDateTime = new Date(combinedDateTime.getTime() - timezoneOffset);
       const appointmentDateTimeISO = localDateTime.toISOString();
 
-      const result = await createAppointment({
-        ...rest,
-        appointmentDateTime: appointmentDateTimeISO,
+      const response = await fetch('/api/book-appointment', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...rest,
+          appointmentDateTime: appointmentDateTimeISO,
+        }),
       });
+
+      const result = await response.json();
 
       if (result.success) {
         toast({
