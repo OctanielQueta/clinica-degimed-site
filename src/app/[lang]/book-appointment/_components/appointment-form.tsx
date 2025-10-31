@@ -39,7 +39,7 @@ import { createAppointment } from '../actions'
 import { Loader2 } from 'lucide-react'
 import type { Locale } from '@/i18n-config';
 
-// The form schema on the client still uses z.date for the calendar picker
+// The client-side form schema remains the same for validation purposes.
 const formSchema = z.object({
   date: z.date({
     required_error: 'A date is required.',
@@ -93,13 +93,22 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true)
     try {
-      // **THE FIX**: Convert the date to a 'yyyy-MM-dd' string before sending to the server action.
-      const valuesWithStringDate = {
-        ...values,
-        date: format(values.date, 'yyyy-MM-dd'),
-      };
+      // **THE FIX**: Combine date and time on the client and create the ISO string.
+      const { date, time, ...rest } = values;
+      const [hours, minutes] = time.split(':').map(Number);
+      
+      const combinedDateTime = new Date(date);
+      combinedDateTime.setHours(hours, minutes, 0, 0);
 
-      const result = await createAppointment(valuesWithStringDate, lang)
+      // Adjust for timezone to create a correct ISO string for the user's local time
+      const timezoneOffset = combinedDateTime.getTimezoneOffset() * 60000;
+      const localDateTime = new Date(combinedDateTime.getTime() - timezoneOffset);
+      const appointmentDateTimeISO = localDateTime.toISOString();
+
+      const result = await createAppointment({
+        ...rest,
+        appointmentDateTime: appointmentDateTimeISO,
+      }, lang);
 
       if (result.success) {
         toast({
@@ -116,8 +125,7 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
         setSelectedTime(undefined);
 
       } else {
-        const description = result.message || dictionary.booking.error_message;
-        throw new Error(description);
+        throw new Error(result.message || dictionary.booking.error_message);
       }
     } catch (error) {
       toast({

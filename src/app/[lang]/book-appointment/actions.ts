@@ -2,11 +2,11 @@
 
 import { z } from 'zod'
 import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
-import { i18n, type Locale } from '@/i18n-config'
+import type { Locale } from '@/i18n-config'
 
+// The schema now expects a full ISO datetime string.
 const formSchema = z.object({
-  date: z.string(), // Changed from z.date() to z.string()
-  time: z.string(),
+  appointmentDateTime: z.string().datetime(),
   patientName: z.string(),
   contactDetails: z.string(),
   service: z.string(),
@@ -19,28 +19,18 @@ export async function createAppointment(values: FormValues, lang: Locale) {
   const validatedFields = formSchema.safeParse(values)
 
   if (!validatedFields.success) {
+    console.error('Validation failed:', validatedFields.error);
     return { success: false, message: 'Invalid form data.' }
   }
 
-  const { date, time, service, ...rest } = validatedFields.data
-
-  const [hours, minutes] = time.split(':').map(Number)
-  
-  // Create Date object from the string 'YYYY-MM-DD'
-  const appointmentDateTime = new Date(date)
-  appointmentDateTime.setHours(hours, minutes, 0, 0)
-  
-  // Adjust for timezone to ensure ISO string is correct
-  const timezoneOffset = appointmentDateTime.getTimezoneOffset() * 60000;
-  const adjustedDate = new Date(appointmentDateTime.getTime() - timezoneOffset);
-  const formattedDateTime = adjustedDate.toISOString();
-
-
   try {
+    // The server action now directly uses the pre-formatted ISO string.
     const confirmationResult = await sendAppointmentConfirmation({
-      ...rest,
-      appointmentDateTime: formattedDateTime,
-      service: service,
+      patientName: validatedFields.data.patientName,
+      contactDetails: validatedFields.data.contactDetails,
+      service: validatedFields.data.service,
+      contactMethod: validatedFields.data.contactMethod,
+      appointmentDateTime: validatedFields.data.appointmentDateTime,
     })
 
     if (!confirmationResult.confirmationSent) {
