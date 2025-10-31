@@ -8,7 +8,6 @@ export function Logo() {
       width={144}
       height={40}
       className="object-contain"
-      data-ai-hint="clinic logo"
       unoptimized
     />
   );
