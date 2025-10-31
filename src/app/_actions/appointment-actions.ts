@@ -1,10 +1,9 @@
-
 'use server'
 
 import { z } from 'zod'
 import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
 
-// The schema now expects a full ISO datetime string.
+// This schema defines the data we expect from the form.
 const formSchema = z.object({
   appointmentDateTime: z.string().datetime(),
   patientName: z.string(),
@@ -24,13 +23,9 @@ export async function createAppointment(values: FormValues) {
   }
 
   try {
-    const confirmationResult = await sendAppointmentConfirmation({
-      patientName: validatedFields.data.patientName,
-      contactDetails: validatedFields.data.contactDetails,
-      service: validatedFields.data.service,
-      contactMethod: validatedFields.data.contactMethod,
-      appointmentDateTime: validatedFields.data.appointmentDateTime,
-    })
+    const confirmationResult = await sendAppointmentConfirmation(
+      validatedFields.data
+    )
 
     if (!confirmationResult.confirmationSent) {
       console.error('AI Confirmation failed:', confirmationResult.message);

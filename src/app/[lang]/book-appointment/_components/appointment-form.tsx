@@ -35,7 +35,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { services, getServiceInfo, timeSlots } from '@/lib/data'
 import { useToast } from '@/hooks/use-toast'
-import { createAppointment } from '../actions'
+import { createAppointment } from '@/app/_actions/appointment-actions'
 import { Loader2 } from 'lucide-react'
 import type { Locale } from '@/i18n-config';
 
