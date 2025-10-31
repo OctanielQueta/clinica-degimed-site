@@ -114,7 +114,7 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
         toast({
           title: dictionary.booking.success_title,
           description: dictionary.booking.success_message,
