@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { team, getServiceInfo, services } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -9,6 +8,13 @@ import type { Locale } from '@/i18n-config';
 type TeamPreviewProps = {
   dictionary: any;
   lang: Locale;
+};
+
+const teamImages: { [key: number]: { url: string, hint: string, alt: string } } = {
+    1: { url: "https://images.unsplash.com/photo-1566844116408-c5f235c19f61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzYxODUwOTA2fDA&ixlib=rb-4.1.0&q=80&w=1080", hint: "man doctor", alt: "Portrait of Dr. Octávio Queta." },
+    2: { url: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NjE4NzM1MTN8MA&ixlib=rb-4.1.0&q=80&w=1080", hint: "woman doctor", alt: "Portrait of Dra. Nirina Kumiku." },
+    3: { url: "https://images.unsplash.com/photo-1685022036259-04cf91a89af1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmVtYWxlJTIwZG9jdG9yfGVufDB8fHx8MTc2MTg0MjE2NXww&ixlib=rb-4.1.0&q=80&w=1080", hint: "female doctor", alt: "Portrait of Dra. Teresa Amaro." },
+    4: { url: "https://images.unsplash.com/photo-1637059824899-a441006a6875?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYWxlJTIwZG9jdG9yfGVufDB8fHx8MTc2MTgzMTQxMHww&ixlib=rb-4.1.0&q=80&w=1080", hint: "male doctor", alt: "Portrait of Dr. Aiuka Machado." }
 };
 
 export default function TeamPreview({ dictionary, lang }: TeamPreviewProps) {
@@ -21,7 +27,7 @@ export default function TeamPreview({ dictionary, lang }: TeamPreviewProps) {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {team.map(member => {
-            const memberImage = PlaceHolderImages.find(img => img.id === member.imageId);
+            const memberImage = teamImages[member.id];
             const { title: specialty } = getServiceInfo(member.specialtyKey, dictionary);
             const service = services.find(s => s.id === member.specialtyKey);
             
@@ -33,12 +39,12 @@ export default function TeamPreview({ dictionary, lang }: TeamPreviewProps) {
                   {memberImage && (
                     <div className="relative h-32 w-32 mx-auto rounded-full overflow-hidden">
                       <Image
-                        src={memberImage.imageUrl}
+                        src={memberImage.url}
                         alt={member.name}
                         fill
                         className="object-cover"
                         sizes="128px"
-                        data-ai-hint={memberImage.imageHint}
+                        data-ai-hint={memberImage.hint}
                       />
                     </div>
                   )}

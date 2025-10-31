@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { Locale } from '@/i18n-config';
 
 type AboutPreviewProps = {
@@ -16,8 +15,6 @@ type AboutPreviewProps = {
 };
 
 export default function AboutPreview({ dictionary, lang }: AboutPreviewProps) {
-  const aboutImage = PlaceHolderImages.find(img => img.id === 'about-us');
-
   return (
     <section className="py-16 lg:py-24">
       <div className="container grid md:grid-cols-2 gap-12 items-center">
@@ -33,16 +30,14 @@ export default function AboutPreview({ dictionary, lang }: AboutPreviewProps) {
           </Button>
         </div>
         <div className="relative h-80 w-full rounded-lg overflow-hidden shadow-lg">
-          {aboutImage && (
-            <Image
-              src={aboutImage.imageUrl}
-              alt={aboutImage.description}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              data-ai-hint={aboutImage.imageHint}
-            />
-          )}
+          <Image
+            src="https://images.unsplash.com/photo-1584515933487-779824d29309?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkb2N0b3IlMjBwYXRpZW50fGVufDB8fHx8MTc2MTg5MTM3OHww&ixlib=rb-4.1.0&q=80&w=1080"
+            alt="A friendly doctor consulting with a patient."
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            data-ai-hint="doctor patient"
+          />
         </div>
       </div>
     </section>
