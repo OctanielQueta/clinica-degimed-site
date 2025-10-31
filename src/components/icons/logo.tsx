@@ -1,14 +1,10 @@
-import Image from 'next/image';
-
 export function Logo() {
+  // Using a standard <img> tag with a remote placeholder to bypass any local caching or Next.js Image component issues.
   return (
-    <Image
-      src="/images/Logotipo2.png"
+    <img
+      src="https://placehold.co/150x50/16a34a/ffffff?text=DegiMed&font=sans"
       alt="Clínica DegiMed Logo"
-      width={144}
-      height={40}
-      className="object-contain"
-      unoptimized
+      style={{ height: '40px', width: 'auto' }}
     />
   );
 }
