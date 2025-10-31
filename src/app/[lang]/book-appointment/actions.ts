@@ -1,3 +1,4 @@
+
 'use server'
 
 import { z } from 'zod'
@@ -9,13 +10,13 @@ const formSchema = z.object({
   appointmentDateTime: z.string().datetime(),
   patientName: z.string(),
   contactDetails: z.string(),
-  service: z.string(),
+  service: z.string(), // This is the service ID, e.g., 'cardiology'
   contactMethod: z.enum(['email', 'whatsapp']),
 })
 
 type FormValues = z.infer<typeof formSchema>;
 
-export async function createAppointment(values: FormValues, lang: Locale) {
+export async function createAppointment(values: FormValues) {
   const validatedFields = formSchema.safeParse(values)
 
   if (!validatedFields.success) {
@@ -24,7 +25,8 @@ export async function createAppointment(values: FormValues, lang: Locale) {
   }
 
   try {
-    // The server action now directly uses the pre-formatted ISO string.
+    // The server action now directly uses the pre-formatted ISO string
+    // and the service ID. No more locale-dependent operations.
     const confirmationResult = await sendAppointmentConfirmation({
       patientName: validatedFields.data.patientName,
       contactDetails: validatedFields.data.contactDetails,
@@ -35,7 +37,7 @@ export async function createAppointment(values: FormValues, lang: Locale) {
 
     if (!confirmationResult.confirmationSent) {
       console.error('AI Confirmation failed:', confirmationResult.message);
-      return { success: false, message: confirmationResult.message || 'AI flow failed.' }
+      return { success: false, message: confirmationResult.message }
     }
 
     console.log('Appointment created and confirmation sent:', validatedFields.data)
@@ -44,9 +46,10 @@ export async function createAppointment(values: FormValues, lang: Locale) {
 
   } catch (error) {
     console.error('Appointment creation failed:', error)
+    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return {
       success: false,
-      message: error instanceof Error ? error.message : "An unknown error occurred.",
+      message: errorMessage,
     }
   }
 }

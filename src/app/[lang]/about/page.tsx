@@ -29,7 +29,7 @@ export default async function AboutPage({ params: { lang } }: { params: { lang: 
         <div className="prose lg:prose-lg max-w-none text-muted-foreground space-y-6">
             <p>{dictionary.about.paragraph1}</p>
             <p>{dictionary.about.paragraph2}</p>
-            <p>Our commitment to excellence is reflected in every aspect of our clinic, from the welcoming atmosphere to the use of cutting-edge medical technology. We strive to be a benchmark for healthcare in Angola.</p>
+            <p>O nosso compromisso com a excelência reflecte-se em todos os aspectos da nossa clínica, desde o ambiente acolhedor até à utilização de tecnologia médica de ponta. Esforçamo-nos por ser uma referência em cuidados de saúde em Angola.</p>
         </div>
       </div>
     </div>

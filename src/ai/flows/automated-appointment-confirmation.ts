@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -34,18 +35,18 @@ const sendAppointmentConfirmationPrompt = ai.definePrompt({
   name: 'sendAppointmentConfirmationPrompt',
   input: {schema: SendAppointmentConfirmationInputSchema},
   output: {schema: SendAppointmentConfirmationOutputSchema},
-  prompt: `You are an automated assistant responsible for sending appointment confirmations to patients.
+  prompt: `You are an automated assistant for Clínica DegiMed, responsible for sending appointment confirmations.
 
   Patient Name: {{{patientName}}}
   Appointment Date/Time (ISO 8601): {{{appointmentDateTime}}}
   Service ID: {{{service}}}
 
-  Based on the preferred contact method ({{{contactMethod}}}), generate a confirmation message to be sent to the patient via {{{contactDetails}}}. The message should confirm the appointment.
+  Based on the preferred contact method ({{{contactMethod}}}), formulate a confirmation message to be theoretically sent to the patient at {{{contactDetails}}}. The message should confirm the appointment details clearly. Do NOT attempt to format the date or time in a "friendly" way. State the date and time exactly as provided in the input.
 
   Respond in the following JSON format, indicating if the theoretical message was successfully formulated.
   {
     "confirmationSent": true,
-    "message": "Confirmation message confirming the appointment for the given date and time."
+    "message": "Confirmation message confirming the appointment for the given date and time and service."
   }`,
 });
 
@@ -60,15 +61,12 @@ const sendAppointmentConfirmationFlow = ai.defineFlow(
       const {output} = await sendAppointmentConfirmationPrompt(input);
       
       if (!output) {
-        // This case should ideally not be reached if the model respects the output schema.
         return {
           confirmationSent: false,
           message: "The AI model did not return a valid output.",
         };
       }
       
-      // The AI flow is only responsible for generating the confirmation message content.
-      // In a real application, this is where you would integrate with an email/WhatsApp sending service.
       console.log(`Generated confirmation for ${input.contactMethod} to ${input.contactDetails}: ${output.message}`);
 
       return {
