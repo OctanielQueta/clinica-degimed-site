@@ -99,7 +99,7 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
 
       const timezoneOffset = combinedDateTime.getTimezoneOffset() * 60000;
       const localDateTime = new Date(combinedDateTime.getTime() - timezoneOffset);
-      const appointmentDateTimeISO = localDateTime.toISOString();
+      const appointmentDateTimeISO = localDateTime.toISOString().slice(0, -1); // Remove Z
 
       const apiInput = {
         ...rest,
