@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n-config';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type HeroProps = {
   dictionary: {
@@ -14,20 +13,19 @@ type HeroProps = {
 };
 
 export default function Hero({ dictionary, lang }: HeroProps) {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
+  // Directly use the path to the image in the public folder.
+  const heroImageUrl = '/images/hero-background.jpg';
 
   return (
     <section className="relative h-[60vh] min-h-[500px] w-full">
-      {heroImage && (
-        <Image
-          src={heroImage.imageUrl}
-          alt={heroImage.description}
-          fill
-          className="object-cover"
-          priority
-          data-ai-hint={heroImage.imageHint}
-        />
-      )}
+      <Image
+        src={heroImageUrl}
+        alt="Clínica DegiMed reception area"
+        fill
+        className="object-cover"
+        priority
+        data-ai-hint="clinic reception"
+      />
       <div className="absolute inset-0 bg-black/50" />
       <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
         <h1 className="text-4xl font-bold md:text-6xl font-headline">

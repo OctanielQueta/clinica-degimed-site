@@ -97,9 +97,8 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
       const combinedDateTime = new Date(date);
       combinedDateTime.setHours(hours, minutes, 0, 0);
 
-      const timezoneOffset = combinedDateTime.getTimezoneOffset() * 60000;
-      const localDateTime = new Date(combinedDateTime.getTime() - timezoneOffset);
-      const appointmentDateTimeISO = localDateTime.toISOString().slice(0, -1); // Remove Z
+      // Don't adjust timezone, send ISO string directly. The API can handle it.
+      const appointmentDateTimeISO = combinedDateTime.toISOString();
 
       const apiInput = {
         ...rest,
