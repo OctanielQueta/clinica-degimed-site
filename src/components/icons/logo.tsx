@@ -1,14 +1,13 @@
 import Image from 'next/image';
-import logoImage from '@/assets/images/Logotipo2.png';
 
 export function Logo() {
   return (
     <Image
-      src={logoImage}
+      src="https://picsum.photos/seed/clinica-logo/140/35"
       alt="Clínica DegiMed Logo"
       width={140}
+      height={35}
       style={{ height: 'auto' }}
-      priority
     />
   );
 }

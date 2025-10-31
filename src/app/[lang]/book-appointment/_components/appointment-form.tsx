@@ -37,6 +37,7 @@ import { services, getServiceInfo, timeSlots } from '@/lib/data'
 import { useToast } from '@/hooks/use-toast'
 import { Loader2 } from 'lucide-react'
 import type { Locale } from '@/i18n-config';
+import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
 
 const formSchema = z.object({
   date: z.date({
@@ -101,15 +102,25 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
       const localDateTime = new Date(combinedDateTime.getTime() - timezoneOffset);
       const appointmentDateTimeISO = localDateTime.toISOString();
 
+      const flowInput = {
+        ...rest,
+        appointmentDateTime: appointmentDateTimeISO,
+      };
+
+      // Call the AI flow first to validate
+      const aiResult = await sendAppointmentConfirmation(flowInput);
+
+      if (!aiResult.confirmationSent) {
+          throw new Error(aiResult.message || 'AI validation failed.');
+      }
+      
+      // If AI validation passes, then submit to the API route
       const response = await fetch('/api/book-appointment', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          ...rest,
-          appointmentDateTime: appointmentDateTimeISO,
-        }),
+        body: JSON.stringify(flowInput),
       });
 
       const result = await response.json();
