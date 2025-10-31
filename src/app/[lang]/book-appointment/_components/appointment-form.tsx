@@ -96,7 +96,7 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
       if (result.success) {
         toast({
           title: dictionary.booking.success_title,
-          description: result.message,
+          description: dictionary.booking.success_message,
         })
         form.reset({
           patientName: '',
@@ -108,7 +108,9 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
         setSelectedTime(undefined);
 
       } else {
-        throw new Error(result.message)
+        // Use the message from the server if available, otherwise use generic error
+        const description = result.message || dictionary.booking.error_message;
+        throw new Error(description);
       }
     } catch (error) {
       toast({

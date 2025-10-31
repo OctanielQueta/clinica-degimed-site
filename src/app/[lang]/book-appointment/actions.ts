@@ -15,12 +15,6 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-// We need a dictionary to get the success/error messages
-const dictionaries = {
-  en: () => import('@/dictionaries/en.json').then((module) => module.default),
-  pt: () => import('@/dictionaries/pt.json').then((module) => module.default),
-}
-
 export async function createAppointment(values: FormValues, lang: Locale) {
   const validatedFields = formSchema.safeParse(values)
 
@@ -40,27 +34,27 @@ export async function createAppointment(values: FormValues, lang: Locale) {
     const confirmationResult = await sendAppointmentConfirmation({
       ...rest,
       appointmentDateTime: formattedDateTime,
-      service: service, // Pass the service ID directly
+      service: service,
     })
 
     if (!confirmationResult.confirmationSent) {
-      throw new Error(confirmationResult.message || 'Failed to send confirmation.')
+      // The AI flow failed, return an unsuccessful status
+      console.error('AI Confirmation failed:', confirmationResult.message);
+      return { success: false, message: confirmationResult.message || 'AI flow failed.' }
     }
 
     // Here you would typically save the appointment to your database
     console.log('Appointment created and confirmation sent:', validatedFields.data)
     
-    // Use the user's current language for the success message
-    const dictionary = await dictionaries[lang]();
-    return { success: true, message: dictionary.booking.success_message }
+    // Return a simple success status
+    return { success: true }
 
   } catch (error) {
     console.error('Appointment creation failed:', error)
-    // Use the user's current language for the error message
-    const dictionary = await dictionaries[lang]();
+    // Return a simple failure status
     return {
       success: false,
-      message: error instanceof Error ? error.message : dictionary.booking.error_message,
+      message: error instanceof Error ? error.message : "An unknown error occurred.",
     }
   }
 }
