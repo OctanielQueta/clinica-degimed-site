@@ -37,12 +37,6 @@
       "imageHint": "male doctor"
     },
     {
-      "id": "logo",
-      "description": "Clínica DegiMed Logo",
-      "imageUrl": "/images/Logotipo2.png",
-      "imageHint": "clinic logo"
-    },
-    {
       "id": "blog-post-placeholder",
       "description": "A generic placeholder for blog posts.",
       "imageUrl": "/images/blog-post-placeholder.jpg",

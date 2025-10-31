@@ -28,7 +28,7 @@ export type SendAppointmentConfirmationOutput = z.infer<typeof SendAppointmentCo
 
 export async function sendAppointmentConfirmation(input: SendAppointmentConfirmationInput): Promise<SendAppointmentConfirmationOutput & { message: string }> {
   const result = await sendAppointmentConfirmationFlow(input);
-  // Add a message here for consistency, as the AI only returns the boolean.
+  
   if (result.confirmationSent) {
     return { ...result, message: "Appointment data is valid and logged for confirmation." };
   } else {
@@ -40,7 +40,7 @@ const sendAppointmentConfirmationPrompt = ai.definePrompt({
   name: 'sendAppointmentConfirmationPrompt',
   input: {schema: SendAppointmentConfirmationInputSchema},
   output: {schema: SendAppointmentConfirmationOutputSchema},
-  prompt: `You are an automated assistant for a clinic. Your task is to validate appointment data.
+  prompt: `You are an automated assistant. Your task is to validate appointment data.
 
   Appointment Data:
   - Patient Name: {{{patientName}}}
@@ -49,7 +49,7 @@ const sendAppointmentConfirmationPrompt = ai.definePrompt({
   - Contact Method: {{{contactMethod}}}
   - Contact Details: {{{contactDetails}}}
 
-  Review the data. If all fields seem plausible and valid, respond ONLY with the following JSON format. Do not add any other text.
+  Review the data. If all fields seem plausible and valid, respond ONLY with the following JSON. Do not add any other text.
   {
     "confirmationSent": true
   }
@@ -71,7 +71,6 @@ const sendAppointmentConfirmationFlow = ai.defineFlow(
       const {output} = await sendAppointmentConfirmationPrompt(input);
       
       if (!output) {
-        // This case handles if the AI returns a completely empty response.
         return { confirmationSent: false };
       }
       
@@ -79,7 +78,6 @@ const sendAppointmentConfirmationFlow = ai.defineFlow(
 
     } catch (error: any) {
       console.error('Failed to process confirmation flow:', error);
-      // If the AI flow itself fails, we return false.
       return {
         confirmationSent: false
       };
