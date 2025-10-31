@@ -3,44 +3,50 @@
     {
       "id": "hero-background",
       "description": "A modern and clean clinic reception area.",
-      "imageUrl": "/images/hero-background.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1631507623095-c710d184498f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbGluaWMlMjByZWNlcHRpb258ZW58MHx8fHwxNzYxODA2ODkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "clinic reception"
     },
     {
       "id": "about-us",
       "description": "A friendly doctor consulting with a patient.",
-      "imageUrl": "/images/about-us.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1584515933487-779824d29309?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkb2N0b3IlMjBwYXRpZW50fGVufDB8fHx8MTc2MTg5MTM3OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "doctor patient"
     },
     {
       "id": "team-member-1",
       "description": "Portrait of Dr. Octávio Queta.",
-      "imageUrl": "/images/team-member-1.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1566844116408-c5f235c19f61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzYxODUwOTA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man doctor"
     },
     {
       "id": "team-member-2",
       "description": "Portrait of Dra. Nirina Kumiku.",
-      "imageUrl": "/images/team-member-2.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NjE4NzM1MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman doctor"
     },
     {
       "id": "team-member-3",
       "description": "Portrait of Dra. Teresa Amaro.",
-      "imageUrl": "/images/team-member-3.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1685022036259-04cf91a89af1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmVtYWxlJTIwZG9jdG9yfGVufDB8fHx8MTc2MTg0MjE2NXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "female doctor"
     },
     {
       "id": "team-member-4",
       "description": "Portrait of Dr. Aiuka Machado.",
-      "imageUrl": "/images/team-member-4.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1637059824899-a441006a6875?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYWxlJTIwZG9jdG9yfGVufDB8fHx8MTc2MTgzMTQxMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "male doctor"
     },
     {
       "id": "blog-post-placeholder",
       "description": "A generic placeholder for blog posts.",
-      "imageUrl": "/images/blog-post-placeholder.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1622249504895-5b2e35c5ef85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXJ0aWNsZSUyMGNvbnRlbnR8ZW58MHx8fHwxNzYxODQ3MTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "article content"
+    },
+    {
+      "id": "logo",
+      "description": "Clínica DegiMed Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1529612700005-e35377bf1415?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NjE4MzAwMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
     }
   ]
 }

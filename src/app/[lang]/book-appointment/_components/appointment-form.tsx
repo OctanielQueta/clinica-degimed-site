@@ -93,7 +93,7 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true)
     try {
-      // **THE FIX**: Combine date and time on the client and create the ISO string.
+      // Combine date and time on the client and create the ISO string.
       const { date, time, ...rest } = values;
       const [hours, minutes] = time.split(':').map(Number);
       
@@ -108,7 +108,7 @@ export default function AppointmentForm({ dictionary, lang, serviceSlug }: Appoi
       const result = await createAppointment({
         ...rest,
         appointmentDateTime: appointmentDateTimeISO,
-      }, lang);
+      });
 
       if (result.success) {
         toast({

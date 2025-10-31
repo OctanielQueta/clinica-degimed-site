@@ -3,7 +3,6 @@
 
 import { z } from 'zod'
 import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
-import type { Locale } from '@/i18n-config'
 
 // The schema now expects a full ISO datetime string.
 const formSchema = z.object({
@@ -25,8 +24,6 @@ export async function createAppointment(values: FormValues) {
   }
 
   try {
-    // The server action now directly uses the pre-formatted ISO string
-    // and the service ID. No more locale-dependent operations.
     const confirmationResult = await sendAppointmentConfirmation({
       patientName: validatedFields.data.patientName,
       contactDetails: validatedFields.data.contactDetails,
