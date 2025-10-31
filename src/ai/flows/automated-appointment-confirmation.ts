@@ -14,7 +14,7 @@ import {z} from 'genkit';
 
 const SendAppointmentConfirmationInputSchema = z.object({
   patientName: z.string().describe('The name of the patient.'),
-  appointmentDateTime: z.string().describe('The date and time of the appointment in ISO 8601 format (e.g., YYYY-MM-DDTHH:mm:ss.sssZ).'),
+  appointmentDateTime: z.string().datetime().describe('The date and time of the appointment in ISO 8601 format (e.g., YYYY-MM-DDTHH:mm:ss.sssZ).'),
   service: z.string().describe('The ID or type of service for the appointment (e.g., cardiology, general_practice).'),
   contactMethod: z.enum(['email', 'whatsapp']).describe('The preferred contact method (email or WhatsApp).'),
   contactDetails: z.string().describe('The email address or WhatsApp number of the patient.'),
