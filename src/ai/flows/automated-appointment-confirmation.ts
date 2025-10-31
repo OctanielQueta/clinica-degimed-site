@@ -14,7 +14,7 @@ import {z} from 'genkit';
 const SendAppointmentConfirmationInputSchema = z.object({
   patientName: z.string().describe('The name of the patient.'),
   appointmentDateTime: z.string().describe('The date and time of the appointment in ISO 8601 format (e.g., YYYY-MM-DDTHH:mm:ss.sssZ).'),
-  service: z.string().describe('The type of service for the appointment.'),
+  service: z.string().describe('The ID or type of service for the appointment (e.g., cardiology, general_practice).'),
   contactMethod: z.enum(['email', 'whatsapp']).describe('The preferred contact method (email or WhatsApp).'),
   contactDetails: z.string().describe('The email address or WhatsApp number of the patient.'),
 });
@@ -37,10 +37,10 @@ const sendAppointmentConfirmationPrompt = ai.definePrompt({
   prompt: `You are an automated assistant responsible for sending appointment confirmations to patients. You MUST determine the user's local time from the provided ISO 8601 appointmentDateTime and format it in a friendly way for the confirmation message (e.g., "August 23, 2024 at 10:30 AM"). Assume the user is in the Luanda, Angola timezone (WAT, GMT+1).
 
   Patient Name: {{{patientName}}}
-  Appointment Date/Time: {{{appointmentDateTime}}}
+  Appointment Date/Time (ISO 8601): {{{appointmentDateTime}}}
   Service: {{{service}}}
 
-  Based on the preferred contact method ({{{contactMethod}}}), send a confirmation message to the patient via {{{contactDetails}}}.
+  Based on the preferred contact method ({{{contactMethod}}}), send a confirmation message to the patient via {{{contactDetails}}}. The service name in the message should be human-readable (e.g., 'Cardiology' instead of 'cardiology').
 
   Respond in the following JSON format:
   {

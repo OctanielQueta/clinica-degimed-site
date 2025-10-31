@@ -2,7 +2,6 @@
 
 import { z } from 'zod'
 import { sendAppointmentConfirmation } from '@/ai/flows/automated-appointment-confirmation'
-import { getServiceInfo } from '@/lib/data'
 import { i18n, type Locale } from '@/i18n-config'
 
 const formSchema = z.object({
@@ -16,18 +15,11 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-// We need a dictionary to get the service name.
+// We need a dictionary to get the success/error messages
 const dictionaries = {
   en: () => import('@/dictionaries/en.json').then((module) => module.default),
   pt: () => import('@/dictionaries/pt.json').then((module) => module.default),
 }
-
-async function getServiceName(serviceId: string, lang: Locale) {
-    const dictionary = await dictionaries[lang]();
-    const { title: serviceName } = getServiceInfo(serviceId, dictionary);
-    return serviceName;
-}
-
 
 export async function createAppointment(values: FormValues, lang: Locale) {
   const validatedFields = formSchema.safeParse(values)
@@ -36,21 +28,19 @@ export async function createAppointment(values: FormValues, lang: Locale) {
     return { success: false, message: 'Invalid form data.' }
   }
 
-  const { date, time, service: serviceId, ...rest } = validatedFields.data
+  const { date, time, service, ...rest } = validatedFields.data
 
   const [hours, minutes] = time.split(':').map(Number)
   const appointmentDateTime = new Date(date)
   appointmentDateTime.setHours(hours, minutes, 0, 0)
   
   const formattedDateTime = appointmentDateTime.toISOString();
-  
-  const serviceName = await getServiceName(serviceId, lang);
 
   try {
     const confirmationResult = await sendAppointmentConfirmation({
       ...rest,
       appointmentDateTime: formattedDateTime,
-      service: serviceName,
+      service: service, // Pass the service ID directly
     })
 
     if (!confirmationResult.confirmationSent) {

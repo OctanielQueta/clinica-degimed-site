@@ -14,25 +14,25 @@
     },
     {
       "id": "team-member-1",
-      "description": "Portrait of Dr. Ana Silva.",
+      "description": "Portrait of Dr. Octávio Queta.",
       "imageUrl": "/images/team-member-1.jpg",
-      "imageHint": "woman doctor"
-    },
-    {
-      "id": "team-member-2",
-      "description": "Portrait of Dr. João Costa.",
-      "imageUrl": "/images/team-member-2.jpg",
       "imageHint": "man doctor"
     },
     {
+      "id": "team-member-2",
+      "description": "Portrait of Dra. Nirina Kumiku.",
+      "imageUrl": "/images/team-member-2.jpg",
+      "imageHint": "woman doctor"
+    },
+    {
       "id": "team-member-3",
-      "description": "Portrait of Dr. Sofia Mendes.",
+      "description": "Portrait of Dra. Teresa Amaro.",
       "imageUrl": "/images/team-member-3.jpg",
       "imageHint": "female doctor"
     },
     {
       "id": "team-member-4",
-      "description": "Portrait of Dr. Carlos Pereira.",
+      "description": "Portrait of Dr. Aiuka Machado.",
       "imageUrl": "/images/team-member-4.jpg",
       "imageHint": "male doctor"
     },
