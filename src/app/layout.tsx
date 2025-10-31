@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'DigiHealth Clinic',
-  description: 'Modern and reliable care in Luanda. Schedule your appointment online.',
+  title: 'Clínica DegiMed',
+  description: 'Cuidados modernos e de confiança. Marque a sua consulta online com facilidade e segurança.',
 };
 
 export default function RootLayout({

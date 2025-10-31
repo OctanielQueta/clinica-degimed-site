@@ -14,7 +14,7 @@
     "description": "Digital health at your fingertips.",
     "quick_links": "Quick Links",
     "follow_us": "Follow Us",
-    "copyright": "© {year} DigiHealth Clinic. All rights reserved."
+    "copyright": "© {year} Clínica DegiMed. All rights reserved."
   },
   "hero": {
     "title": "Digital health at your fingertips",
@@ -50,18 +50,18 @@
     "orthopedics_long_desc": "Our orthopedics department treats injuries and diseases of the musculoskeletal system. From fractures and sports injuries to chronic conditions like arthritis, our team of specialists offers surgical and non-surgical treatments to restore your mobility and well-being.",
     "pediatrics_title": "Pediatrics",
     "pediatrics_desc": "Specialized medical care for children.",
-    "pediatrics_long_desc": "Pediatrics at DigiHealth Clinic offers complete and dedicated care for children, from birth to adolescence. We monitor growth and development, provide vaccinations, and treat the most common childhood illnesses, always in a welcoming and friendly environment for the little ones.",
+    "pediatrics_long_desc": "Pediatrics at Clínica DegiMed offers complete and dedicated care for children, from birth to adolescence. We monitor growth and development, provide vaccinations, and treat the most common childhood illnesses, always in a welcoming and friendly environment for the little ones.",
     "family_health_title": "Family Health",
     "family_health_desc": "Continuous healthcare for the entire family.",
     "family_health_long_desc": "The Family Health service offers continuous and integrated care for all members of your family. Your family doctor knows your history, understands the family context, and promotes preventive and personalized care throughout all stages of life.",
     "pharmacy_title": "Pharmacy",
     "pharmacy_desc": "On-site pharmacy for your convenience.",
-    "pharmacy_long_desc": "For your convenience, DigiHealth Clinic has an on-site pharmacy. Here you can fill your prescriptions immediately after your consultation and find a range of health and wellness products, with the advice of qualified pharmacists."
+    "pharmacy_long_desc": "For your convenience, Clínica DegiMed has an on-site pharmacy. Here you can fill your prescriptions immediately after your consultation and find a range of health and wellness products, with the advice of qualified pharmacists."
   },
   "about": {
-    "title": "About DigiHealth Clinic",
+    "title": "About Clínica DegiMed",
     "subtitle": "Your Health, Our Priority",
-    "paragraph1": "DigiHealth Clinic is a modern medical center located in the heart of Luanda, dedicated to providing high-quality healthcare with a focus on technology and patient comfort. Our mission is to offer accessible, reliable, and personalized medical services.",
+    "paragraph1": "Clínica DegiMed is a modern medical center located in the heart of Luanda, dedicated to providing high-quality healthcare with a focus on technology and patient comfort. Our mission is to offer accessible, reliable, and personalized medical services.",
     "paragraph2": "We believe in a humanized approach, where each patient is treated with the care and attention they deserve. Our highly qualified team and state-of-the-art infrastructure ensure an excellent experience at every visit.",
     "cta": "Meet Our Team"
   },

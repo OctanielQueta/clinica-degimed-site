@@ -49,7 +49,7 @@ export default function ContactSection({ dictionary }: ContactSectionProps) {
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg">{dictionary.email_title}</h3>
-                  <p className="text-muted-foreground">info@digihealth.co.ao</p>
+                  <p className="text-muted-foreground">info@degimed.co.ao</p>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -72,7 +72,7 @@ export default function ContactSection({ dictionary }: ContactSectionProps) {
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Google Maps view of DigiHealth Clinic location"
+                title="Google Maps view of Clínica DegiMed location"
             ></iframe>
           </div>
         </div>

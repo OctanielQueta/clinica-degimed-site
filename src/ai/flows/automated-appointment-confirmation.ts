@@ -34,18 +34,18 @@ const sendAppointmentConfirmationPrompt = ai.definePrompt({
   name: 'sendAppointmentConfirmationPrompt',
   input: {schema: SendAppointmentConfirmationInputSchema},
   output: {schema: SendAppointmentConfirmationOutputSchema},
-  prompt: `You are an automated assistant responsible for sending appointment confirmations to patients. You MUST determine the user's local time from the provided ISO 8601 appointmentDateTime and format it in a friendly way for the confirmation message (e.g., "August 23, 2024 at 10:30 AM"). Assume the user is in the Luanda, Angola timezone (WAT, GMT+1).
+  prompt: `You are an automated assistant responsible for sending appointment confirmations to patients.
 
   Patient Name: {{{patientName}}}
   Appointment Date/Time (ISO 8601): {{{appointmentDateTime}}}
-  Service: {{{service}}}
+  Service ID: {{{service}}}
 
-  Based on the preferred contact method ({{{contactMethod}}}), send a confirmation message to the patient via {{{contactDetails}}}. The service name in the message should be human-readable (e.g., 'Cardiology' instead of 'cardiology').
+  Based on the preferred contact method ({{{contactMethod}}}), generate a confirmation message to be sent to the patient via {{{contactDetails}}}. The message should confirm the appointment.
 
-  Respond in the following JSON format:
+  Respond in the following JSON format, indicating if the theoretical message was successfully formulated.
   {
-    "confirmationSent": true/false, // Indicate if the message was sent successfully
-    "message": "Confirmation message details here, including the formatted friendly date and time."
+    "confirmationSent": true,
+    "message": "Confirmation message confirming the appointment for the given date and time."
   }`,
 });
 
@@ -60,18 +60,26 @@ const sendAppointmentConfirmationFlow = ai.defineFlow(
       const {output} = await sendAppointmentConfirmationPrompt(input);
       
       if (!output) {
-        throw new Error("The AI model did not return a valid output.");
+        // This case should ideally not be reached if the model respects the output schema.
+        return {
+          confirmationSent: false,
+          message: "The AI model did not return a valid output.",
+        };
       }
       
+      // The AI flow is only responsible for generating the confirmation message content.
+      // In a real application, this is where you would integrate with an email/WhatsApp sending service.
+      console.log(`Generated confirmation for ${input.contactMethod} to ${input.contactDetails}: ${output.message}`);
+
       return {
         confirmationSent: output.confirmationSent,
         message: output.message,
       };
     } catch (error: any) {
-      console.error('Failed to send confirmation:', error);
+      console.error('Failed to process confirmation flow:', error);
       return {
         confirmationSent: false,
-        message: `Failed to send appointment confirmation. ${error.message || 'Unknown error'}`,
+        message: `Failed to generate appointment confirmation. ${error.message || 'Unknown error'}`,
       };
     }
   }

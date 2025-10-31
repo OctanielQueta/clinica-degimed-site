@@ -55,7 +55,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
              <address className="mt-4 space-y-2 not-italic text-sm text-muted-foreground">
                 <p>{dictionary.contact.address_details}</p>
                 <p>{dictionary.contact.phone_title}: +244 9XX XXX XXX</p>
-                <p>{dictionary.contact.email_title}: info@digihealth.co.ao</p>
+                <p>{dictionary.contact.email_title}: info@degimed.co.ao</p>
              </address>
           </div>
         </div>
