@@ -15,7 +15,17 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export async function createAppointment(values: FormValues) {
-  const validatedFields = formSchema.safeParse(values)
+  // Defensive programming: Explicitly build the object to be validated
+  // to ensure no extra properties (like locale) are passed to Zod.
+  const dataToValidate = {
+    appointmentDateTime: values.appointmentDateTime,
+    patientName: values.patientName,
+    contactDetails: values.contactDetails,
+    service: values.service,
+    contactMethod: values.contactMethod,
+  };
+
+  const validatedFields = formSchema.safeParse(dataToValidate)
 
   if (!validatedFields.success) {
     console.error('Validation failed:', validatedFields.error);
