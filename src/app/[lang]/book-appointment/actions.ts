@@ -42,7 +42,6 @@ export async function createAppointment(values: FormValues, lang: Locale) {
   const appointmentDateTime = new Date(date)
   appointmentDateTime.setHours(hours, minutes, 0, 0)
   
-  // Format the date and time in a simple, non-locale-dependent way (ISO string)
   const formattedDateTime = appointmentDateTime.toISOString();
   
   const serviceName = await getServiceName(serviceId, lang);

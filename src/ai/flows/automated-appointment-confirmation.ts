@@ -34,7 +34,7 @@ const sendAppointmentConfirmationPrompt = ai.definePrompt({
   name: 'sendAppointmentConfirmationPrompt',
   input: {schema: SendAppointmentConfirmationInputSchema},
   output: {schema: SendAppointmentConfirmationOutputSchema},
-  prompt: `You are an automated assistant responsible for sending appointment confirmations to patients. You MUST determine the user's local time from the provided ISO 8601 appointmentDateTime and format it in a friendly way for the confirmation message.
+  prompt: `You are an automated assistant responsible for sending appointment confirmations to patients. You MUST determine the user's local time from the provided ISO 8601 appointmentDateTime and format it in a friendly way for the confirmation message (e.g., "August 23, 2024 at 10:30 AM"). Assume the user is in the Luanda, Angola timezone (WAT, GMT+1).
 
   Patient Name: {{{patientName}}}
   Appointment Date/Time: {{{appointmentDateTime}}}
@@ -57,16 +57,15 @@ const sendAppointmentConfirmationFlow = ai.defineFlow(
   },
   async input => {
     try {
-      // In a real application, you would integrate with an email/WhatsApp service here
-      // For this example, we'll simulate sending the confirmation
       const {output} = await sendAppointmentConfirmationPrompt(input);
-
-      // The AI is expected to format the message, but we provide a fallback.
-      const fallbackMessage = `Appointment for ${input.service} with ${input.patientName} on ${new Date(input.appointmentDateTime).toLocaleString()} has been confirmed. A message was sent to ${input.contactDetails} via ${input.contactMethod}.`;
+      
+      if (!output) {
+        throw new Error("The AI model did not return a valid output.");
+      }
       
       return {
-        confirmationSent: true,
-        message: output?.message || fallbackMessage,
+        confirmationSent: output.confirmationSent,
+        message: output.message,
       };
     } catch (error: any) {
       console.error('Failed to send confirmation:', error);

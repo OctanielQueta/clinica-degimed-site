@@ -1,3 +1,4 @@
+
 {
   "header": {
     "home": "Início",
@@ -17,7 +18,7 @@
   },
   "hero": {
     "title": "Saúde digital ao seu alcance",
-    "subtitle": "Cuidados modernos e de confiança em Luanda. Marque a sua consulta online com facilidade e segurança.",
+    "subtitle": "Cuidados modernos e de confiança. Marque a sua consulta online com facilidade e segurança.",
     "cta": "Agende Já"
   },
   "services": {
@@ -128,3 +129,5 @@
     "reschedule": "Reagendar"
   }
 }
+
+    

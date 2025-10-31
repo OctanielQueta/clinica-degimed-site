@@ -1,3 +1,4 @@
+
 {
   "header": {
     "home": "Home",
@@ -17,7 +18,7 @@
   },
   "hero": {
     "title": "Digital health at your fingertips",
-    "subtitle": "Modern and reliable care in Luanda. Schedule your appointment online with ease and confidence.",
+    "subtitle": "Modern and reliable care. Schedule your appointment online with ease and confidence.",
     "cta": "Schedule Now"
   },
   "services": {
@@ -128,3 +129,5 @@
     "reschedule": "Reschedule"
   }
 }
+
+    
